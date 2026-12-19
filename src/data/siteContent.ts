@@ -24,9 +24,16 @@ import hackthe6ixPhoto from '../assets/images/hackthe6ix-web.jpeg'
 
 export const person = {
   name: 'Afeefa Malik',
-  role: 'UX Designer & Computer Science Student',
-  email: 'afeefam.am@gmail.com', // PLACEHOLDER
+  role: 'Product Designer & Computer Science Student',
+  email: 'afeefam.am@gmail.com', // confirmed 2026-12-17
 }
+
+/**
+ * Resume link, shared by the nav, the hero, and Contact. The PDF lives in
+ * public/, so it is prefixed with Vite's base URL: "/" on localhost and
+ * "/afeefa-malik-portfolio/" on GitHub Pages.
+ */
+export const RESUME_HREF = `${import.meta.env.BASE_URL}Afeefa_Malik.pdf`
 
 // Portrait shown in the center of the About Me folder collage.
 export const portrait: ProjectImage = {
@@ -35,35 +42,55 @@ export const portrait: ProjectImage = {
   tone: 'lavender',
 }
 
-// Shot 1 — Establishing. Static, no rotating identity list: a cycling
-// typewriter was audited out as a generic-portfolio tic that fought the
-// quieter studio pacing. Name, role, and CS background are stated once,
-// plainly, and are legible within five seconds without waiting on a loop.
+// Homepage hero. All real HTML text (the old forest loop had the title
+// baked into the video pixels, invisible to screen readers and search).
 export const hero = {
-  eyebrow: 'UX Designer + Computer Science Student',
-  greeting: "Hi, I'm Afeefa Malik.",
-  subhead:
-    "I like making things easier to use. That's it, really. Whether it's an app, a website, or something built in a weekend with friends, I'm chasing the same feeling: when something just works and you don't even notice why.",
+  greeting: "Hi! I'm Afeefa.",
+  role: 'Product Designer + Computer Science Student',
+  intro: 'I enjoy figuring out how things work and finding ways to make them easier to use.',
+  context: 'Previously at BlackBerry. Incoming at Scotiabank.',
 }
 
-// Homepage "Skills / Tools / Social" block. Tool keys map to marks in
-// components/home/icons.tsx. Each skill is one category bullet ("Research:
-// interviews, heuristic evaluations, usability testing.") rather than a
-// flat list of individual skill tags.
-export const skills = [
-  { category: 'Research', items: 'interviews, heuristic evaluations, usability testing.' },
-  { category: 'Design', items: 'wireframing, prototyping, interaction design.' },
-  { category: 'Accessibility', items: 'WCAG auditing, contrast, inclusive design.' },
-]
+// Homepage "Skills & tools": three columns. Design abilities are plain
+// text; software gets its existing logo (`mark`, see Capabilities.tsx).
+// Tools without an existing logo asset are set as text, never redrawn.
+// No ratings or bars. Git, InDesign and the rest stay on the resume.
+export type ToolMarkKey = 'figma' | 'illustrator' | 'photoshop' | 'premiere' | 'canva'
 
-export const tools: string[] = [
-  'figma',
-  'illustrator',
-  'canva',
-  'xd',
-  'premiere',
-  'indesign',
-  'photoshop',
+export interface SkillItem {
+  label: string
+  mark?: ToolMarkKey
+}
+
+export interface SkillGroup {
+  title: string
+  items: SkillItem[]
+  /** A small labelled subgroup inside the column. */
+  sub?: { title: string; items: SkillItem[] }
+}
+
+export const skillsIntro = 'I design in Figma and build in code, so I can take an idea all the way to a working prototype.'
+
+export const skillGroups: SkillGroup[] = [
+  {
+    title: 'Design & research',
+    items: [{ label: 'UX research' }, { label: 'Design systems' }, { label: 'Interaction design' }, { label: 'Prototyping' }, { label: 'Accessibility' }],
+  },
+  {
+    title: 'Design tools',
+    items: [
+      { label: 'Figma', mark: 'figma' },
+      { label: 'Illustrator', mark: 'illustrator' },
+      { label: 'Photoshop', mark: 'photoshop' },
+      { label: 'Premiere Pro', mark: 'premiere' },
+      { label: 'Canva', mark: 'canva' },
+    ],
+  },
+  {
+    title: 'Code & prototyping',
+    items: [{ label: 'React and Next.js' }, { label: 'TypeScript and JavaScript' }, { label: 'HTML, CSS and Tailwind CSS' }],
+    sub: { title: 'AI-assisted development', items: [{ label: 'Claude Code' }, { label: 'Cursor' }] },
+  },
 ]
 
 // About-page photo moments — small, editorial, not full-bleed.
@@ -118,6 +145,10 @@ export const about = {
     { label: 'Favorite boba order', value: 'Gong Cha Mango Splash with pearls 🧋' },
   ],
 }
+
+// Homepage About Me intro, shown above the folder collage.
+export const aboutIntro =
+  "I found design through computer science, once I noticed I cared as much about how things felt to use as whether they worked. Outside of class I'm usually at a hackathon, organizing something, or trying a new café. Open a folder to see more."
 
 // Scrapbook folder galleries — About Me's clickable folders. Keys match
 // AboutMe's FOLDERS list. Omitting `src` renders a soft placeholder slide
@@ -222,35 +253,59 @@ export interface ExperienceEntry {
   role: string
   org: string
   period: string
-  description: string
-  /** Tool keys — map to marks in components/home/icons.tsx */
-  skillsUsed: string[]
+  /** Shown as a small "Incoming" label; no responsibilities listed. */
+  incoming?: boolean
+  /** One concise, verified sentence. The resume holds the details. */
+  summary: string
+  /** In-site case study for this role, if there is one. */
+  caseStudy?: string
 }
 
 export const experience: ExperienceEntry[] = [
   {
+    role: 'Content Design Intern',
+    org: 'Scotiabank',
+    period: 'Jan–Apr 2027',
+    incoming: true,
+    // Not started yet: no responsibilities until there are real ones.
+    summary: 'Starting in January 2027.',
+  },
+  {
     role: 'Web Design Student',
-    org: 'BlackBerry Ltd.',
-    period: 'May 2026 – Aug 2026',
-    description:
-      'Led UX and accessibility work across BlackBerry web experiences, including a 10-week heuristic evaluation, stakeholder research, component recommendations, and an automated Storyblok audit across 1,300+ pages.',
-    skillsUsed: ['figma', 'illustrator', 'xd'],
+    org: 'BlackBerry',
+    period: 'May–Aug 2026',
+    caseStudy: '/work/blackberry',
+    summary: 'Conducted a 10-week CMS evaluation, identified six component gaps and built an automated component audit covering 1,300+ pages.',
+  },
+  {
+    role: 'Design Lead',
+    org: '[case]Hacks',
+    period: '2026',
+    caseStudy: '/work/casehacks',
+    summary: 'Developed the master brand guidelines, led design workflows and reviewed the hacker portal for usability and accessibility. Now developing the flagship event’s art direction.',
+  },
+  {
+    // TODO(private): "graphics and visual assets" restates the job title;
+    // replace with something more specific when available.
+    role: 'Graphic Designer & UX Designer (Volunteer)',
+    org: 'Qamar Agency',
+    period: 'Oct 2024–Mar 2026',
+    caseStudy: '/work/markaz',
+    summary: 'Designed the pre-launch landing page for Markaz and created graphics and visual assets.',
   },
   {
     role: 'UX Research & Design Support',
-    org: 'MSR Information Systems Ltd',
-    period: 'May 2023 – May 2025',
-    description:
-      'Conducted UX research and redesigned internal documentation and workflows, translating technical requirements into clearer, more accessible experiences for cross-functional teams.',
-    skillsUsed: ['figma', 'word'],
+    org: 'MSR Information Systems',
+    period: 'May 2023–May 2025',
+    summary: 'Researched internal workflow usability and redesigned documentation so technical requirements were easier to follow.',
   },
 ]
 
 export const contact = {
   eyebrow: 'Contact',
-  title: "Let's Connect.",
+  title: "Let's connect.",
   subhead:
-    "I'm open to internships, junior design roles, and collaborations. If something here stuck with you, feel free to reach out!",
+    "I'm looking for product design and UX internships. If something here caught your eye, I'd love to hear from you.",
   replyTime: 'Usually replies within a day or two',
 }
 
@@ -263,14 +318,14 @@ export const socialLinks: SocialLink[] = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/afeefamalik' },
   { label: 'Behance', href: 'https://www.behance.net/afeefamalik' },
   { label: 'GitHub', href: 'https://github.com/afeefaam' },
-  { label: 'Resume', href: 'https://drive.google.com/file/d/14tFLR4EYUHG24GA7m1iDPrKzkPOLsapy/view?usp=sharing' },
+  { label: 'Resume', href: RESUME_HREF },
 ]
 
 /**
  * A secondary, external Canva portfolio (marketing/visual/event-branding
  * work) — kept out of `homeCaseStudies` on purpose so it never renders as
- * a UX case study; MarketingPortfolioCard is its own, visibly-external
- * card instead.
+ * a UX case study; it shows as an external row in the homepage "More work"
+ * list instead.
  */
 export const marketingPortfolio = {
   title: 'Marketing Portfolio',

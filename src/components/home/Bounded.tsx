@@ -16,7 +16,7 @@ export function Bounded({
   children: ReactNode
 }) {
   return (
-    <Tag className={cn('mx-auto w-full max-w-[1200px] px-6 sm:px-10 lg:px-20', className)}>
+    <Tag className={cn('mx-auto w-full max-w-[1200px] px-5 sm:px-10 lg:px-20', className)}>
       {children}
     </Tag>
   )

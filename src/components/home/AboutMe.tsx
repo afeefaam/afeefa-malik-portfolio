@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { person, portrait, scrapbookFolders } from '../../data/siteContent'
+import { aboutIntro, person, portrait, scrapbookFolders } from '../../data/siteContent'
 import { cn } from '../../lib/cn'
 import { Bounded } from './Bounded'
 import { FolderGalleryModal } from './FolderGalleryModal'
@@ -35,15 +35,17 @@ export function AboutMe() {
   const [openFolder, setOpenFolder] = useState<FolderLabel | null>(null)
 
   return (
-    <section id="about" className="scroll-mt-[calc(var(--nav-height)+24px)] py-12 sm:py-16">
+    <section id="about" aria-labelledby="about-title" className="scroll-mt-5 pb-8 pt-6 sm:scroll-mt-0 sm:pb-14 sm:pt-8">
       <Bounded>
-        <h2 className="font-display text-[1.875rem] font-semibold text-blush-500 sm:text-[2.25rem]">
-          About Me
-        </h2>
-        <div className="mt-4 h-px w-full bg-blush-200" />
+        <div className="grid gap-2 border-t border-blush-200 pt-7 sm:gap-3 sm:pt-10 lg:grid-cols-12 lg:gap-12">
+          <h2 id="about-title" className="font-serif-soft text-[1.875rem] font-[560] leading-tight tracking-[-0.015em] text-rose-ink sm:text-[2.75rem] lg:col-span-5">
+            About me
+          </h2>
+          <p className="max-w-xl text-base leading-[1.6] text-graphite sm:text-[1.0625rem] lg:col-span-7 lg:pt-3">{aboutIntro}</p>
+        </div>
 
         {/* Desktop collage */}
-        <div className="relative mx-auto mt-12 hidden h-[660px] max-w-4xl lg:block">
+        <div className="relative mx-auto mt-4 hidden h-[480px] max-w-4xl lg:block">
           {FOLDERS.map((label) => (
             <Folder
               key={label}
@@ -52,19 +54,18 @@ export function AboutMe() {
               onOpen={() => setOpenFolder(label)}
             />
           ))}
-          <div className="absolute left-1/2 top-1/2 w-72 -translate-x-1/2 -translate-y-1/2">
+          <div className="absolute left-1/2 top-1/2 w-64 -translate-x-1/2 -translate-y-1/2">
             <FramedPhoto />
           </div>
         </div>
 
-        {/* Stacked layout for tablet / mobile */}
-        <div className="mt-10 lg:hidden">
-          <div className="mx-auto w-64 sm:w-72">
-            <FramedPhoto />
-          </div>
-          <div className="mt-12 grid grid-cols-2 justify-items-center gap-x-6 gap-y-8 sm:grid-cols-3">
+        {/* Tablet / mobile: portrait and folders side by side, so the
+            whole collage fits in roughly one short screen. */}
+        <div className="mt-6 grid grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)] items-center gap-4 sm:mx-auto sm:max-w-xl sm:gap-8 lg:hidden">
+          <FramedPhoto />
+          <div className="grid grid-cols-2 justify-items-center gap-x-2 gap-y-3">
             {FOLDERS.map((label) => (
-              <Folder key={label} label={label} className="w-28" onOpen={() => setOpenFolder(label)} />
+              <Folder key={label} label={label} className="w-[4.75rem] sm:w-24" onOpen={() => setOpenFolder(label)} />
             ))}
           </div>
         </div>
@@ -81,7 +82,7 @@ export function AboutMe() {
 function FramedPhoto() {
   return (
     <figure className="relative">
-      <div className="rounded-xl bg-blush-300 p-2.5 sm:p-3">
+      <div className="rounded-xl bg-blush-300 p-2 sm:p-3">
         <img
           src={portrait.src ?? undefined}
           alt={portrait.alt}
@@ -94,7 +95,7 @@ function FramedPhoto() {
           style={{ objectPosition: 'center' }}
         />
       </div>
-      <figcaption className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-blush-400 px-4 py-1 font-display text-lg text-white sm:px-5 sm:py-1.5 sm:text-xl">
+      <figcaption className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-rose-nav px-3 py-0.5 font-serif-soft text-base font-[520] italic text-white sm:px-5 sm:py-1 sm:text-xl">
         {person.name.split(' ')[0]}
       </figcaption>
     </figure>
@@ -117,7 +118,7 @@ function Folder({
       aria-haspopup="dialog"
       aria-label={`Open ${label} photos`}
       className={cn(
-        'group flex cursor-pointer flex-col items-center gap-2 text-center transition-transform duration-200 hover:-translate-y-1 hover:scale-[1.03] active:scale-[0.98] motion-reduce:transition-none',
+        'group flex min-h-11 cursor-pointer flex-col items-center gap-2 rounded-lg p-1 text-center transition-transform duration-200 hover:-translate-y-1 hover:scale-[1.03] active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none',
         className,
       )}
     >
@@ -148,7 +149,7 @@ function Folder({
           </svg>
         </span>
       </span>
-      <span className="text-[15px] text-folder-label">{label}</span>
+      <span className="text-[14px] leading-tight text-folder-label sm:text-[15px]">{label}</span>
     </button>
   )
 }

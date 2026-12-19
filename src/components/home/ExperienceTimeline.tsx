@@ -1,81 +1,29 @@
-import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { experience, type ExperienceEntry } from '../../data/siteContent'
-import { useActiveSection } from '../../hooks/useActiveSection'
-import { useInViewOnce } from '../../hooks/useInViewOnce'
-import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { cn } from '../../lib/cn'
 import { Bounded } from './Bounded'
-import { TOOL_MARKS } from './toolMarks'
-
-// Stable id per entry (by position), used both for the "active" scrollspy
-// and as the IntersectionObserver's anchor for the fill/reveal effects.
-const ENTRY_IDS = experience.map((_, i) => `exp-${i}`)
 
 /**
- * Experience — a vertical timeline: a dusty-rose rail with a filled node
- * per role, each entry carrying its title, org/period, description, and the
- * tools used, matching the reference. The rail fills as you scroll, each
- * entry fades/lifts in once, and the dot nearest your scroll position reads
- * as the current one — subtle scroll-driven storytelling, not decoration.
+ * Experience: a quiet timeline that supplements the resume rather than
+ * repeating it. Each entry is a two-column grid: role, organization, one
+ * sentence and an optional case study link on the left; dates on the right,
+ * aligned to the content margin. On phones the dates drop under the
+ * organization. Markers sit on the job-title line, and each entry draws the
+ * connector down to the next marker, so the rail starts and ends on a dot.
  */
 export function ExperienceTimeline() {
-  const olRef = useRef<HTMLOListElement>(null)
-  const [fillProgress, setFillProgress] = useState(0)
-  const reducedMotion = usePrefersReducedMotion()
-  const activeId = useActiveSection(ENTRY_IDS)
-
-  // Rail fill progress: 0 when the timeline's top reaches the middle of the
-  // viewport, 1 once its bottom has scrolled up to that same line — so the
-  // pink fill tracks how far through the list the reader has scrolled.
-  useEffect(() => {
-    if (reducedMotion) {
-      setFillProgress(1)
-      return
-    }
-
-    let raf = 0
-    function measure() {
-      raf = 0
-      const el = olRef.current
-      if (!el) return
-      const rect = el.getBoundingClientRect()
-      const midline = window.innerHeight * 0.5
-      const raw = rect.height > 0 ? (midline - rect.top) / rect.height : 0
-      setFillProgress(Math.min(1, Math.max(0, raw)))
-    }
-    function onScroll() {
-      if (!raf) raf = requestAnimationFrame(measure)
-    }
-
-    measure()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-      if (raf) cancelAnimationFrame(raf)
-    }
-  }, [reducedMotion])
-
   return (
-    <section id="experience" className="scroll-mt-[calc(var(--nav-height)+24px)] py-12 sm:py-16">
+    <section id="experience" aria-labelledby="experience-title" className="scroll-mt-5 py-6 sm:scroll-mt-0 sm:py-8">
       <Bounded>
-        <h2 className="font-display text-[2rem] font-semibold text-blush-500 sm:text-[2.5rem]">
-          Experience
-        </h2>
+        <div className="border-t border-blush-200 pt-7 sm:pt-10">
+          <h2 id="experience-title" className="font-serif-soft text-[1.875rem] font-[560] leading-tight tracking-[-0.015em] text-rose-ink sm:text-[2.75rem]">
+            Experience
+          </h2>
+        </div>
 
-        <ol ref={olRef} className="relative mt-10 sm:mt-14">
-          {/* Track — the existing muted rail, unchanged in color. */}
-          <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[2px] bg-blush-300" />
-          {/* Fill — same accent pink as the dots, scaled in from the top. */}
-          <span
-            aria-hidden="true"
-            className="absolute inset-y-0 left-0 w-[2px] origin-top bg-blush-500 transition-transform duration-150 ease-out motion-reduce:transition-none"
-            style={{ transform: `scaleY(${fillProgress})` }}
-          />
-
+        <ol className="mt-6 sm:mt-8">
           {experience.map((entry, index) => (
-            <Entry key={entry.org} entry={entry} index={index} isActive={activeId === ENTRY_IDS[index]} />
+            <Entry key={entry.org + entry.role} entry={entry} isLast={index === experience.length - 1} />
           ))}
         </ol>
       </Bounded>
@@ -83,76 +31,49 @@ export function ExperienceTimeline() {
   )
 }
 
-function Entry({ entry, index, isActive }: { entry: ExperienceEntry; index: number; isActive: boolean }) {
-  const reducedMotion = usePrefersReducedMotion()
-  const { ref, inView } = useInViewOnce<HTMLLIElement>()
-  const visible = reducedMotion || inView
+// Title line box: 17px text at 1.4 leading ≈ 24px, so its centre is ~12px down.
+const LINE = 'leading-[24px]'
 
-  // The per-icon stagger delay is only wanted for the one-time reveal —
-  // left in place permanently it would also lag the hover-lift below, so
-  // it's cleared once the reveal has had time to finish.
-  const [staggerSettled, setStaggerSettled] = useState(reducedMotion)
-  useEffect(() => {
-    if (!visible || staggerSettled) return
-    const totalMs = entry.skillsUsed.length * 80 + 350
-    const timer = window.setTimeout(() => setStaggerSettled(true), totalMs)
-    return () => window.clearTimeout(timer)
-  }, [visible, staggerSettled, entry.skillsUsed.length])
-
+function Entry({ entry, isLast }: { entry: ExperienceEntry; isLast: boolean }) {
   return (
-    <li
-      id={ENTRY_IDS[index]}
-      ref={ref}
-      className={cn(
-        'group relative pb-12 pl-9 last:pb-0 sm:pl-11',
-        'transition-[opacity,transform] duration-[600ms] ease-out motion-reduce:transition-none motion-reduce:translate-y-0 motion-reduce:opacity-100',
-        visible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0',
-      )}
-    >
+    <li className={cn('relative pl-7 sm:pl-9', !isLast && 'pb-6 sm:pb-7')}>
+      {!isLast && <span aria-hidden="true" className="absolute -bottom-[12px] left-[4px] top-[12px] w-px bg-blush-200" />}
       <span
         aria-hidden="true"
         className={cn(
-          'absolute -left-[10px] top-1 h-[18px] w-[18px] rounded-full ring-4 transition-[transform,background-color,box-shadow] duration-300',
-          '[@media(hover:hover)]:group-hover:scale-105',
-          isActive ? 'scale-110 bg-blush-500 ring-blush-200 ring-offset-2 ring-offset-card' : 'bg-blush-400 ring-card',
+          'absolute left-0 top-[7.5px] h-[9px] w-[9px] rounded-full ring-[3px] ring-card',
+          entry.incoming ? 'bg-rose-ink' : 'bg-blush-300',
         )}
       />
 
-      <h3 className="font-display text-xl font-semibold text-blush-500 transition-colors duration-200 [@media(hover:hover)]:group-hover:text-blush-600 sm:text-[1.375rem]">
-        {entry.role}
-      </h3>
-      <p className="mt-1 text-[1.0625rem] text-blush-500/85">
-        {entry.org} | {entry.period}
-      </p>
-      <p className="mt-3 max-w-xl text-base leading-relaxed text-graphite">
-        {entry.description}
-      </p>
+      <div className="grid gap-x-8 sm:grid-cols-[minmax(0,1fr)_auto]">
+        <h3 className={cn('text-base font-semibold text-graphite sm:text-[1.0625rem]', LINE)}>
+          {entry.role}
+          <span className="block text-[15px] font-medium leading-[1.45] text-rose-ink">{entry.org}</span>
+        </h3>
+        <p className={cn('mt-0.5 text-[13.5px] tabular-nums text-graphite-soft sm:col-start-2 sm:row-start-1 sm:mt-0 sm:text-right sm:text-[14px]', 'sm:leading-[24px]')}>
+          {entry.incoming && (
+            <>
+              <span className="font-semibold text-rose-ink">Incoming</span>
+              <span aria-hidden="true"> · </span>
+            </>
+          )}
+          {entry.period}
+        </p>
 
-      {entry.skillsUsed.length > 0 && (
-        <div className="mt-4">
-          <p className="text-[15px] font-medium text-blush-500 underline underline-offset-4">
-            Skills used
-          </p>
-          <ul className="mt-2 flex flex-wrap items-center gap-3.5">
-            {entry.skillsUsed.map((tool, i) => {
-              const Mark = TOOL_MARKS[tool]
-              return Mark ? (
-                <li
-                  key={tool}
-                  className={cn(
-                    'transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none motion-reduce:translate-y-0 motion-reduce:opacity-100',
-                    '[@media(hover:hover)]:group-hover:-translate-y-0.5',
-                    visible ? 'translate-y-0 opacity-100' : 'translate-y-1 opacity-0',
-                  )}
-                  style={{ transitionDelay: staggerSettled ? undefined : `${i * 80}ms` }}
-                >
-                  <Mark size="sm" />
-                </li>
-              ) : null
-            })}
-          </ul>
+        <div className="mt-1.5 sm:col-start-1">
+          <p className="max-w-[40rem] text-[15px] leading-[1.55] text-graphite">{entry.summary}</p>
+          {entry.caseStudy && (
+            <Link
+              to={entry.caseStudy}
+              className="mt-0.5 inline-flex min-h-10 items-center gap-1 rounded-sm text-[14px] font-medium text-rose-ink underline decoration-rose-ink/35 underline-offset-4 hover:decoration-rose-ink"
+            >
+              Read the case study<span className="sr-only">: {entry.org}</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          )}
         </div>
-      )}
+      </div>
     </li>
   )
 }

@@ -80,6 +80,8 @@
   /* Typography */
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "General Sans", "Inter", ui-sans-serif, sans-serif;
+  /* Homepage headings (product-design refresh): warm editorial serif. */
+  --font-serif: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
 
   --text-display-1: 4.5rem;
   --text-display-1--line-height: 1.05;
@@ -159,9 +161,27 @@
   --color-blush-500: #C77974;   /* headings, buttons, links, accents */
   --color-blush-600: #AC605B;   /* hover / pressed */
 
+  /* Accessible rose roles (product-design refresh). The lighter blush
+     tones above stay for decoration (hairlines, fills, the folders); text
+     and interactive elements use these, which are checked against the
+     surfaces they actually sit on:
+       rose-ink  #A44E4C  white on it 5.57:1, it on white 5.57:1, on blush-50 5.06:1
+       rose-nav  #B05B57  white nav text on it 4.69:1 (old #CF8985 was 2.77:1) */
+  --color-rose-ink: #A44E4C;
+  --color-rose-ink-hover: #8F4240;
+  --color-rose-nav: #B05B57;
+  --color-rose-deep: #8F4240;
+  /* Nav (refresh v3): dusty blush bar, deep rose text. Between the old
+     heavy #CF8985 bar and the too-pale v2 bar.
+       nav-ink #743735 on nav-bg #E5BFBD 5.35:1 (also the focus ring there) */
+  --color-nav-bg: #E5BFBD;
+  --color-nav-ink: #743735;
+  --color-nav-line: #D6A3A0;
+
   --color-folder: #D07E92;      /* file-folder icons — dusty rose, same family */
   --color-folder-tab: #BF6E82;
-  --color-folder-label: #B06A7B;
+  /* Was #B06A7B (4.04:1 on white, short of 4.5:1 for 15px labels). */
+  --color-folder-label: #9E5466;
 
   --color-dusty-blue: #8FAFBF;  /* intro display name */
   --color-dusty-blue-deep: #6E93A4;
@@ -184,7 +204,7 @@
      actually on screen at those scroll positions. Below `sm` the compact
      header is shorter (56px pill + 12px + 12px = 80px) but nothing
      sticky-sensitive is active at that width yet, so one value is enough. */
-  --nav-height: 96px;
+  --nav-height: 82px; /* compact pill 50px + 16px top + 16px bottom (sm+); 64px below sm */
 }
 
 @layer base {
@@ -216,13 +236,21 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-lavender-deep);
+    outline: 2px solid var(--color-rose-ink);
     outline-offset: 3px;
     border-radius: 4px;
   }
 }
 
 @layer components {
+  /* Fraunces with its SOFT axis turned up: rounder terminals that sit
+     closer to the hand-lettered name graphic than a crisp book serif. */
+  .font-serif-soft {
+    font-family: var(--font-serif);
+    font-variation-settings: "SOFT" 100;
+    font-optical-sizing: auto;
+  }
+
   /* Stamped-ink label register — eyebrows, object labels, the ledger's
      field names. One consistent typographic voice standing in for a
      letterpressed or stamped mark, extracted so every "shot" reads as the
@@ -243,19 +271,19 @@
     transform: rotate(-1.5deg);
   }
 
-  /* Intro hero grid — mobile stacks name graphic → polaroid → paragraph in
-     document order; desktop pairs the name graphic and paragraph into one
-     column against the polaroid, which spans both rows so it sits level
-     with the name graphic instead of the paragraph beneath it. */
-  .hero-grid {
-    grid-template-areas: "name" "photo" "text";
-  }
-
-  @media (min-width: 1024px) {
-    .hero-grid {
-      grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-areas: "name photo" "text photo";
-    }
+  /* Hero forest panel. The source loop (1096x416) has the old title text
+     baked into roughly its left 49%, so the panel only ever shows the
+     right ~47.5%: the video is sized to 210.5% of the panel's width and
+     pinned to the bottom-right corner. Any panel aspect ratio up to ~1.25
+     (5:4) stays inside the text-free area. */
+  .forest-crop {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 210.5%;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 1096 / 416;
   }
 
   /* Restrained paper grain — an inline SVG noise filter under 1kb, no
@@ -311,4 +339,26 @@
 
 .animate-blink-cursor {
   animation: blink-cursor 1s step-end infinite;
+}
+
+/* Case study demos: a short, gentle fade when a demo changes state.
+   Applied with motion-safe:, so it never runs under reduced motion. */
+@keyframes demo-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes flow-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }

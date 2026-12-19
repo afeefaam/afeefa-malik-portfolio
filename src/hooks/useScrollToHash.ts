@@ -15,7 +15,9 @@ export function useScrollToHash() {
 
   useEffect(() => {
     if (!hash) return
-    const id = hash.slice(1)
+    // "#projects" was the old name of the work section; keep old links working.
+    const raw = hash.slice(1)
+    const id = raw === 'projects' ? 'work' : raw
     // Wait a frame so the homepage's sections have mounted.
     const raf = requestAnimationFrame(() => scrollToSection(id, reducedMotion))
     return () => cancelAnimationFrame(raf)

@@ -1,4 +1,5 @@
 import type { ContentBlock } from '../../data/projects.types'
+import { CustomBlock } from './custom/registry'
 
 interface ContentBlockRendererProps {
   block: ContentBlock
@@ -15,7 +16,7 @@ export function ContentBlockRenderer({ block }: ContentBlockRendererProps) {
       // are the "small bold subheadings" for individual design decisions —
       // dark, not pink, so the pink stays reserved for section titles.
       const Heading = block.level === 2 ? 'h2' : 'h3'
-      return <Heading className="font-display text-lg font-semibold text-graphite">{block.text}</Heading>
+      return <Heading className="mt-2 text-[1.0625rem] font-semibold text-graphite">{block.text}</Heading>
     }
 
     case 'image': {
@@ -70,7 +71,7 @@ export function ContentBlockRenderer({ block }: ContentBlockRendererProps) {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {block.stats.map((stat) => (
             <div key={stat.label} className="flex flex-col gap-1">
-              <span className="font-display text-[2rem] font-semibold text-blush-500">{stat.value}</span>
+              <span className="font-serif-soft text-[2rem] font-[560] text-rose-ink">{stat.value}</span>
               <span className="text-sm text-graphite-soft">{stat.label}</span>
             </div>
           ))}
@@ -85,7 +86,7 @@ export function ContentBlockRenderer({ block }: ContentBlockRendererProps) {
           <span aria-hidden="true" className="font-display text-5xl leading-none text-blush-300">
             “
           </span>
-          <p className="font-display text-2xl font-semibold text-blush-500">{block.text}</p>
+          <p className="font-serif-soft text-2xl font-[540] text-rose-ink">{block.text}</p>
           {block.attribution && (
             <cite className="mt-3 flex items-center gap-2 text-sm not-italic text-graphite-soft">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-blush-400" />
@@ -139,6 +140,50 @@ export function ContentBlockRenderer({ block }: ContentBlockRendererProps) {
             </li>
           ))}
         </ul>
+      )
+
+    case 'facts':
+      return (
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-y border-blush-200 py-5 sm:grid-cols-4">
+          {block.facts.map((fact) => (
+            <div key={fact.label} className="flex flex-col-reverse gap-1">
+              <dt className="text-[13.5px] leading-snug text-graphite-soft">{fact.label}</dt>
+              <dd className="font-serif-soft text-[2rem] font-[560] leading-none text-rose-ink sm:text-[2.25rem]">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+
+    case 'methods':
+      return (
+        <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+          {block.items.map((item) => (
+            <div key={item.name} className="border-t border-blush-200 pt-3">
+              <dt className="font-serif-soft text-[1.125rem] font-[560] text-rose-ink">{item.name}</dt>
+              <dd className="mt-1 text-[15px] leading-[1.55] text-graphite">{item.text}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+
+    case 'custom':
+      return <CustomBlock id={block.id} />
+
+    case 'draft':
+      // Private working notes: compiled out of production builds entirely.
+      if (!import.meta.env.DEV) return null
+      return (
+        <aside className="rounded-[12px] border-2 border-dashed border-amber-500/70 bg-amber-50 px-4 py-3 text-[14.5px] leading-[1.5] text-amber-950 [&_li]:!text-amber-950 [&_p]:!text-amber-950">
+          <p className="text-[12px] font-bold uppercase tracking-[0.12em]">Draft note · only visible locally</p>
+          <p className="mt-1">{block.text}</p>
+          {block.items && (
+            <ul className="mt-1.5 list-disc space-y-0.5 pl-5">
+              {block.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          )}
+        </aside>
       )
 
     default:

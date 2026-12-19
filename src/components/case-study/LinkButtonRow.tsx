@@ -1,4 +1,5 @@
 import type { ProjectLink, ProjectLinkKind } from '../../data/projects.types'
+import { cn } from '../../lib/cn'
 import { Button } from '../ui/Button'
 
 const LINK_LABELS: Record<ProjectLinkKind, string> = {
@@ -15,7 +16,7 @@ interface LinkButtonRowProps {
   /** 'onDark' renders every link as a solid white pill — for sitting inside
    *  the filled blush meta card, matching the reference's "View Figma"
    *  button. */
-  tone?: 'onLight' | 'onDark'
+  tone?: 'onLight' | 'stacked'
 }
 
 /** Renders one button per link the project actually has — nothing more.
@@ -27,20 +28,19 @@ export function LinkButtonRow({ links, tone = 'onLight' }: LinkButtonRowProps) {
   if (realLinks.length === 0) return null
 
   return (
-    <div className={tone === 'onDark' ? 'flex flex-col gap-2.5' : 'flex flex-wrap gap-3'}>
+    <div className={tone === 'stacked' ? 'flex flex-col gap-2.5' : 'flex flex-wrap gap-3'}>
       {realLinks.map((link, index) => (
         <Button
           key={link.kind}
           href={link.url}
           target="_blank"
-          variant={tone === 'onDark' || index === 0 ? 'primary' : 'ghost'}
-          className={
-            tone === 'onDark'
-              ? 'w-full border-transparent bg-white text-blush-500 hover:bg-white/90'
-              : index === 0
-                ? 'bg-blush-500 text-white hover:bg-blush-600'
-                : 'border-blush-300 text-blush-500 hover:border-blush-500'
-          }
+          variant={index === 0 ? 'primary' : 'ghost'}
+          className={cn(
+            index === 0
+              ? 'border-transparent bg-rose-ink text-white hover:bg-rose-ink-hover'
+              : 'border-rose-ink/40 text-rose-ink hover:border-rose-ink',
+            tone === 'stacked' && 'w-full',
+          )}
         >
           {link.label ?? LINK_LABELS[link.kind]}
         </Button>

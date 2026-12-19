@@ -38,6 +38,45 @@ export type ContentBlock =
   | { kind: 'quote'; text: string; attribution?: string }
   | { kind: 'list'; items: string[] }
   | { kind: 'compare'; before: ProjectImage; after: ProjectImage; beforeLabel?: string; afterLabel?: string }
+  /** Key numbers set large, e.g. "10 weeks / heuristic evaluation". */
+  | { kind: 'facts'; facts: { value: string; label: string }[] }
+  /** Named methods with a one-line explanation each. */
+  | { kind: 'methods'; items: { name: string; text: string }[] }
+  /** A purpose-built visual block for one case study (see components/case-study/custom). */
+  | { kind: 'custom'; id: CustomBlockId }
+  /** Private working note: rendered only in local development, never in a
+   *  production build. For content that still needs the author's input. */
+  | { kind: 'draft'; text: string; items?: string[] }
+
+export type CustomBlockId =
+  // BlackBerry
+  | 'bb-two-layers'
+  | 'bb-methods'
+  | 'bb-themes'
+  | 'bb-finding-text-hero'
+  | 'bb-finding-cards'
+  | 'bb-finding-red-x'
+  | 'bb-constraints'
+  | 'bb-audit-flow'
+  | 'bb-flexible-hero'
+  | 'bb-recommendations'
+  | 'bb-deliverables'
+  // Close the Curtains
+  | 'ctc-flow'
+  | 'ctc-decisions'
+  | 'ctc-scope'
+  // [case]Hacks
+  | 'ch-role'
+  | 'ch-architecture'
+  | 'ch-logo'
+  | 'ch-colour'
+  | 'ch-type'
+  | 'ch-casey'
+  | 'ch-applications'
+  | 'ch-landscape'
+  | 'ch-firstbuild'
+  | 'ch-valley'
+  | 'ch-status'
 
 export type CaseStudySectionType =
   | 'overview'
@@ -49,11 +88,33 @@ export type CaseStudySectionType =
   | 'finalDesign'
   | 'reflection'
   | 'behindTheDesign'
+  | 'role'
+  | 'technical'
+  | 'outcome'
+  | 'approach'
+  | 'findings'
+  | 'audit'
+  | 'designs'
+  | 'system'
+  | 'casey'
+  | 'applications'
+  | 'leadership'
+  | 'flow'
+  | 'decisions'
+  | 'prototype'
+  | 'constraints'
+  | 'firstbuild'
+  | 'valley'
+  | 'status'
 
 export interface CaseStudySection {
   type: CaseStudySectionType
   heading: string
+  /** Short label for the "On this page" nav (defaults to heading). */
+  navLabel?: string
   blocks: ContentBlock[]
+  /** Whole section is still a draft: shown locally, omitted from production. */
+  draft?: boolean
 }
 
 export interface CaseStudyMeta {
@@ -61,6 +122,8 @@ export interface CaseStudyMeta {
   timeline?: string
   team?: string
   tools?: string[]
+  /** Extra label/value rows, e.g. Methods or Deliverable. */
+  extra?: { label: string; value: string }[]
 }
 
 export interface Project {
@@ -73,6 +136,14 @@ export interface Project {
   coverImage: ProjectImage
   /** Optional wide (21:9) image for the case study banner — independent of coverImage, since they're rarely the same crop. */
   heroImage?: ProjectImage
+  /** A coded hero visual instead of an image. */
+  heroVisual?: 'casehacks-cover'
+  /** Banner aspect ratio from sm up (default 21 / 9). */
+  heroAspect?: string
+  /** Banner background, used behind `fit: 'contain'` artwork. */
+  heroBackground?: string
+  /** Logo shown above the case study title, e.g. the company the work was for. */
+  clientLogo?: { src: string; alt: string; height?: number }
   year: string
   isConfidential: boolean
   isFeatured?: boolean

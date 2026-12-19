@@ -14,21 +14,23 @@ interface CaseStudySectionProps {
 const HIGHLIGHTED_TYPES = new Set(['reflection'])
 
 export function CaseStudySection({ section }: CaseStudySectionProps) {
-  const isHighlighted = HIGHLIGHTED_TYPES.has(section.type)
+  // A draft section has no finished content yet, so it never gets the
+  // filled "closing beat" treatment.
+  const isHighlighted = HIGHLIGHTED_TYPES.has(section.type) && !section.draft
 
   return (
-    <section id={section.type} className="scroll-mt-[calc(var(--nav-height)+24px)] py-8 sm:py-10">
+    <section id={section.type} className="scroll-mt-[calc(var(--nav-height)+16px)] py-7 sm:py-9">
       <RevealOnScroll
         className={cn(
           'flex flex-col gap-4',
           isHighlighted &&
-            'rounded-2xl bg-blush-500 p-6 text-white shadow-soft sm:p-10 [&_h3]:text-white [&_li]:text-white/90 [&_p]:text-white/90',
+            'rounded-2xl bg-rose-ink p-6 text-white sm:p-10 [&_h3]:text-white [&_li]:text-white [&_p]:text-white',
         )}
       >
         <h2
           className={cn(
-            'font-display text-[1.75rem] font-semibold sm:text-[2.25rem]',
-            isHighlighted ? 'text-white' : 'text-blush-500',
+            'font-serif-soft text-[1.625rem] font-[560] leading-tight tracking-[-0.01em] sm:text-[2.125rem]',
+            isHighlighted ? 'text-white' : 'text-rose-ink',
           )}
         >
           {section.heading}

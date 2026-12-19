@@ -21,7 +21,9 @@ export default defineConfig({
     ViteImageOptimizer({
       // PNG `quality` quantizes to a 256-colour palette, which visibly dulls
       // photographic PNGs — ship the polaroid portraits untouched.
-      exclude: /polaroid/i,
+      // Also the [case]Hacks pixel art (Casey, sprites): never re-quantize it.
+      // (matched against output file names, so list the pixel-art names)
+      exclude: /polaroid|casey-|sprite-|pose-/i,
       jpg: { quality: 80 },
       jpeg: { quality: 80 },
       png: { quality: 80 },

@@ -1,16 +1,17 @@
-import type { Project } from './projects.types'
-import closeTheCurtainCover from '../assets/images/close-the-curtain-cover.jpg'
+import type { ContentBlock, Project } from './projects.types'
+import bbCover from '../assets/images/blackberry/cover.webp'
+import bbCollection from '../assets/images/blackberry/component-collection.webp'
+import bbLogo from '../assets/images/blackberry-logo-mark.png'
+import ctcCoverCard from '../assets/images/ctc/cover-card.webp'
+import ctcCoverHero from '../assets/images/ctc/cover-hero.webp'
 import setlistCover from '../assets/images/setlist-cover.jpg'
 import markazCover from '../assets/images/markaz-cover.jpg'
 import setlistTop from '../assets/images/setlist-top.jpg'
-import ctcTop from '../assets/images/ctc-top.jpg'
 import markazTop from '../assets/images/markaz-top.jpg'
 import setlistUi from '../assets/images/setlist-ui.jpg'
 import setlistFinal from '../assets/images/setlist-final.jpg'
-import ctcFinal from '../assets/images/ctc-final.jpg'
 import markazUi from '../assets/images/markaz-ui.jpg'
 import markazFinal from '../assets/images/markaz-final.jpg'
-import ctcUi from '../assets/images/ctc-ui.jpg'
 import failureTop from '../assets/images/failure-top.jpg'
 import failureHomepage from '../assets/images/failure-homepage.jpg'
 import failureUi from '../assets/images/failure-ui.jpg'
@@ -22,6 +23,274 @@ import failureFinal from '../assets/images/failure-final.jpg'
 // (null) renders a soft placeholder until a real image is added.
 
 export const projects: Project[] = [
+  {
+    // BlackBerry. Source of truth: Afeefa's 43-page evaluation report
+    // (permission to showcase confirmed). Participants stay anonymous
+    // (User 1–4). Recommendations are proposals, not shipped changes.
+    id: 'blackberry',
+    slug: 'blackberry',
+    title: 'Improving BlackBerry’s CMS experience',
+    tagline:
+      "A 10-week heuristic evaluation of BlackBerry's website and the Storyblok CMS behind it, ending in a set of flexible, reusable component designs.",
+    tags: ['Enterprise UX', 'UX research', 'Design systems'],
+    coverImage: { src: bbCover, alt: 'Proposed BlackBerry CMS components on navy: text-only hero, hero with media, email capture hero, tabbed callout and three-card layout' },
+    heroImage: { src: bbCollection, fit: 'contain', alt: 'Proposed BlackBerry CMS components on navy: text-only hero, hero with media, email capture hero, tabbed callout and three-card layout' },
+    heroAspect: '2.4 / 1',
+    heroBackground: '#001F3F',
+    clientLogo: { src: bbLogo, alt: 'BlackBerry', height: 22 },
+    year: '2026',
+    isConfidential: false,
+    links: [],
+    meta: {
+      role: 'Web Design Student',
+      timeline: 'May–Aug 2026',
+      tools: ['Figma', 'Storyblok'],
+      extra: [
+        { label: 'Ownership', value: 'Individual project, research to recommendations' },
+        { label: 'Methods', value: 'Heuristic evaluation, interviews, component audit' },
+        { label: 'Deliverable', value: '43-slide evaluation report' },
+      ],
+    },
+    sections: [
+      {
+        type: 'overview',
+        heading: 'Designing for content authors and website visitors',
+        navLabel: 'Overview',
+        blocks: [
+          {
+            kind: 'paragraph',
+            text: 'BlackBerry has moved from smartphones to enterprise security software, and its website has to tell that story to government and enterprise buyers. In interviews, stakeholders described a recurring challenge: many visitors still arrive expecting phones.',
+          },
+          {
+            kind: 'paragraph',
+            text: 'This was my own project during my 10-week co-op as a Web Design Student. I evaluated the experience from both sides, the visitors using the site and the content authors who build its pages, and owned it from research to recommendations: I ran the heuristic evaluation, interviewed four authors, wrote an automated component audit, designed the recommended components in Figma and presented the findings to stakeholders.',
+          },
+          {
+            kind: 'facts',
+            facts: [
+              { value: '10', label: 'weeks' },
+              { value: '4', label: 'author interviews' },
+              { value: '6', label: 'component gaps' },
+              { value: '1,300+', label: 'pages audited' },
+            ],
+          },
+          { kind: 'custom', id: 'bb-two-layers' },
+        ],
+      },
+      {
+        type: 'approach',
+        heading: 'Evaluating both sides of the CMS',
+        navLabel: 'Approach',
+        blocks: [
+          {
+            kind: 'paragraph',
+            text: 'I wanted to know where the live site creates friction for visitors, and where the CMS makes good pages hard to build. I gathered three kinds of evidence. The interviews were with internal content authors about their workflow, not usability tests with site visitors.',
+          },
+          { kind: 'custom', id: 'bb-methods' },
+          { kind: 'custom', id: 'bb-themes' },
+          {
+            kind: 'paragraph',
+            text: 'To connect evidence to design, I mapped every proposed component back to the interview theme and quotes behind it.',
+          },
+        ],
+      },
+      {
+        type: 'constraints',
+        heading: 'Flexibility within an established system',
+        navLabel: 'Constraints',
+        blocks: [
+          {
+            kind: 'paragraph',
+            text: 'BlackBerry already had a design system and brand guidelines, and my components had to follow them. The challenge was giving content authors more flexibility while keeping the site visually consistent, so I evolved the existing components instead of introducing a new visual style.',
+          },
+          { kind: 'custom', id: 'bb-constraints' },
+        ],
+      },
+      {
+        type: 'findings',
+        heading: 'Three findings that shaped the work',
+        navLabel: 'Findings',
+        blocks: [
+          { kind: 'custom', id: 'bb-finding-text-hero' },
+          { kind: 'custom', id: 'bb-finding-cards' },
+          { kind: 'custom', id: 'bb-finding-red-x' },
+        ],
+      },
+      {
+        type: 'audit',
+        heading: 'Automating the component audit',
+        navLabel: 'Audit',
+        blocks: [
+          {
+            kind: 'paragraph',
+            text: 'Before proposing new components, I needed to know how the existing ones were used. Checking 1,300+ pages by hand wasn’t realistic, so I wrote a script that went through every page in Storyblok and counted the components on it. The usage counts on this page, such as the hero’s 7 uses and the card’s 22, come from this audit.',
+          },
+          { kind: 'custom', id: 'bb-audit-flow' },
+        ],
+      },
+      {
+        type: 'designs',
+        heading: 'One flexible hero instead of many one-offs',
+        navLabel: 'Designs',
+        blocks: [
+          {
+            kind: 'paragraph',
+            text: 'Instead of a new block for every request, I proposed a base hero with optional parts authors can switch on, in the existing themes on desktop and mobile.',
+          },
+          { kind: 'custom', id: 'bb-flexible-hero' },
+          { kind: 'custom', id: 'bb-recommendations' },
+        ],
+      },
+      {
+        type: 'outcome',
+        heading: 'Outcome',
+        navLabel: 'Outcome',
+        blocks: [
+          { kind: 'custom', id: 'bb-deliverables' },
+          {
+            kind: 'paragraph',
+            text: 'The evaluation gave the web team a prioritized, evidence-backed set of components to build from, and a way to see how the CMS was really being used.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    // [case]Hacks. Sources: Master Brand Guidelines v1.0 (Nov 2026), the
+    // First Build slides and certificate, and hacker portal screenshots.
+    // The portal was built by the platform team; Afeefa reviewed it and is
+    // developing The Valley's brand guidelines from its visual world.
+    id: 'casehacks',
+    slug: 'casehacks',
+    title: 'Building a scalable brand for [case]Hacks',
+    tagline: 'A master brand system that keeps [case]Hacks recognizable across every event, season and partnership, while each flagship event gets its own creative world.',
+    tags: ['Brand systems', 'Design leadership', 'Visual design'],
+    coverImage: { src: null, alt: '[case]Hacks brand system cover' },
+    heroVisual: 'casehacks-cover',
+    heroAspect: '2.4 / 1',
+    year: '2026',
+    isConfidential: false,
+    links: [],
+    meta: {
+      role: 'Design Lead',
+      timeline: '2026',
+      extra: [
+        { label: 'Deliverable', value: 'Master brand guidelines, 31 pages' },
+        { label: 'Works with', value: 'The platform team, who built the hacker portal' },
+      ],
+    },
+    sections: [
+      {
+        type: 'overview',
+        heading: 'Overview',
+        navLabel: 'Overview',
+        blocks: [
+          {
+            kind: 'paragraph',
+            text: '[case]Hacks is a case competition for builders and a hackathon for strategists: teams are judged on both the business case and the build. As Design Lead, my job is to make sure everything the team designs looks like it comes from one organization.',
+          },
+          { kind: 'custom', id: 'ch-role' },
+          {
+            kind: 'paragraph',
+            text: 'The logo, the mascot Casey and the sprite library already existed. I built the brand system around them.',
+          },
+        ],
+      },
+      {
+        type: 'challenge',
+        heading: 'One identity, many events',
+        navLabel: 'Architecture',
+        blocks: [
+          {
+            kind: 'paragraph',
+            text: 'The design challenge is keeping one recognizable master brand while each event develops its own identity. Four pieces have to fit together, and each has a different status and owner.',
+          },
+          { kind: 'custom', id: 'ch-landscape' },
+          {
+            kind: 'paragraph',
+            text: 'Each year the flagship competition gets its own creative world, alongside year-round workshops, talks and community work. The key decision in the master guidelines was splitting what stays fixed from what each event can change.',
+          },
+          { kind: 'custom', id: 'ch-architecture' },
+        ],
+      },
+      {
+        type: 'system',
+        heading: 'A master brand other designers can use',
+        navLabel: 'Master brand',
+        blocks: [
+          {
+            kind: 'paragraph',
+            text: 'I developed the master brand guidelines recently, and they haven’t been applied across a full event yet. The 31-page guide turns the existing assets into reusable rules a new designer can follow without asking: which logo goes on which ground, what each colour is for, how type is set and how layouts flex across events and partnerships.',
+          },
+          { kind: 'custom', id: 'ch-logo' },
+          { kind: 'custom', id: 'ch-colour' },
+          { kind: 'custom', id: 'ch-type' },
+          {
+            kind: 'paragraph',
+            text: 'The guide closes with templates for the places the brand shows up most, such as social posts and sponsor materials.',
+          },
+          { kind: 'custom', id: 'ch-applications' },
+        ],
+      },
+      {
+        type: 'casey',
+        heading: 'Casey and the visual language',
+        navLabel: 'Casey',
+        blocks: [
+          {
+            kind: 'paragraph',
+            text: 'Casey, a feathered professional in a navy suit, gold tie and lavender glasses, is the most recognizable part of the brand. The guide organizes the sprites by the moments they fit, so the right pose is easy to find.',
+          },
+          { kind: 'custom', id: 'ch-casey' },
+        ],
+      },
+      {
+        type: 'firstbuild',
+        heading: 'First Build: event design in use',
+        navLabel: 'First Build',
+        blocks: [
+          {
+            kind: 'paragraph',
+            text: 'First Build was an earlier [case]Hacks event, held on November 21, 2026 at Wilfrid Laurier University. Its ceremony slides and certificates came before the master guidelines, with their own pixel-art sky, meadow and Casey. Together they keep one visual language across event communication, sponsor recognition, announcements and awards.',
+          },
+          { kind: 'custom', id: 'ch-firstbuild' },
+        ],
+      },
+      {
+        type: 'valley',
+        heading: 'The Valley, an identity from an existing world',
+        navLabel: 'The Valley',
+        blocks: [
+          {
+            kind: 'paragraph',
+            text: 'The Valley is the upcoming flagship event. The hacker portal, built by the platform team, already has a pixel-art village world, so I’m developing the flagship brand guidelines around it instead of starting from scratch.',
+          },
+          {
+            kind: 'paragraph',
+            text: 'I reviewed the portal, gave usability and accessibility recommendations, and I’m using its established visual direction to shape the flagship event’s brand guidelines.',
+          },
+          { kind: 'custom', id: 'ch-valley' },
+        ],
+      },
+      {
+        type: 'leadership',
+        heading: 'Design leadership across teams',
+        navLabel: 'Leadership',
+        blocks: [
+          {
+            kind: 'paragraph',
+            text: 'My role reaches past visual design. I set the creative direction, lead the design team’s workflows and review design work. I also connect the brand with the digital experience the platform team built, through design, usability and accessibility recommendations on the portal.',
+          },
+        ],
+      },
+      {
+        type: 'status',
+        heading: 'Current status',
+        navLabel: 'Status',
+        blocks: [{ kind: 'custom', id: 'ch-status' }],
+      },
+    ],
+  },
   {
     id: 'wayfind',
     slug: 'wayfind',
@@ -329,7 +598,7 @@ export const projects: Project[] = [
       alt: 'Setlist app screens showing the home dashboard with a live artist card for The Weeknd, live song voting, and the ticket wallet',
       tone: 'sage',
     },
-    year: '2025',
+    year: '2024',
     isConfidential: false,
     isFeatured: true,
     award: '🏆 Most Innovative Award',
@@ -342,7 +611,7 @@ export const projects: Project[] = [
     ],
     meta: {
       role: 'UX Designer',
-      timeline: '24-Hour UX Design Sprint, February 2025',
+      timeline: '24-Hour UX Design Sprint, January 2024',
       team: 'Team of 3, with Victoria Leliveld & Amrit Nannar',
       tools: ['Figma'],
     },
@@ -512,31 +781,33 @@ export const projects: Project[] = [
   {
     id: 'close-the-curtain',
     slug: 'close-the-curtain',
-    title: 'Close the Curtain',
-    tagline: 'Helping people enjoy stories together without compromising comfort or context.',
-    tags: ['Product Design', 'Streaming Experience'],
+    title: 'Close the Curtains',
+    tagline: 'An opt-in streaming experience that skips sensitive scenes while preserving the story through short AI-generated summaries.',
+    tags: ['Product design', 'Interaction design', 'AI concept'],
     coverImage: {
-      src: closeTheCurtainCover,
-      alt: 'Close the Curtain concept: a browser extension popup over a paused YouTube video, showing the "Enable Close the Curtains" toggle and description',
-      tone: 'ink',
+      src: ctcCoverCard,
+      alt: 'Close the Curtains prototype: the extension popup, switched on, beside a video whose red curtains are drawing back as playback resumes',
     },
     heroImage: {
-      src: ctcTop,
-      alt: 'Close the Curtain concept: a browser extension popup over a paused YouTube video, showing the "Enable Close the Curtains" toggle and description',
-      tone: 'ink',
+      src: ctcCoverHero,
+      fit: 'contain',
+      alt: 'Close the Curtains prototype: the extension popup, switched on, beside a video whose red curtains are drawing back as playback resumes',
     },
+    heroAspect: '2.4 / 1',
+    heroBackground: '#2a1416',
     year: '2026',
     isConfidential: false,
-    award: '🥇 1st Place, Open Innovation Track',
+    award: '1st Place · UmmahHacks Open Innovation Track',
     links: [
       {
         kind: 'figma',
+        label: 'Open the Figma prototype',
         url: 'https://www.figma.com/proto/cLUUGQM1b17xfL6InNaImj/Close-the-Curtains?node-id=206-347&starting-point-node-id=206%3A347&scaling=scale-down&content-scaling=fixed&t=JELHyLQUk1VGPuGa-1',
       },
     ],
     meta: {
       role: 'Product Designer',
-      timeline: 'January 2026',
+      timeline: 'January 2026 · UmmahHacks',
       team: 'Team of 4, with Mona Eletr, Aleena Rashid & Affan Arshad',
       tools: ['Figma'],
     },
@@ -544,145 +815,83 @@ export const projects: Project[] = [
       {
         type: 'overview',
         heading: 'Overview',
+        navLabel: 'Overview',
         blocks: [
           {
             kind: 'paragraph',
-            text: 'Close the Curtain is a concept for an optional streaming mode that gently skips intimate or sensitive scenes while preserving story continuity through short, AI-generated plot summaries. Rather than blocking a title outright, it gives viewers more control over how they watch, making shared viewing more comfortable without compromising the story itself.',
+            text: 'Close the Curtains is a concept for an opt-in viewing mode. It skips sensitive scenes and replaces each one with a short plot summary, so viewers don’t lose the story. Our team of four designed it at UmmahHacks in January 2026.',
+          },
+          {
+            kind: 'paragraph',
+            text: 'I worked on product strategy, interaction design, interface design and the high-fidelity prototype.',
           },
         ],
       },
       {
         type: 'challenge',
-        heading: 'The Challenge',
+        heading: 'Skipping a scene shouldn’t mean losing the story',
+        navLabel: 'Problem',
         blocks: [
           {
             kind: 'paragraph',
-            text: 'Streaming platforms serve an enormous range of viewers under one roof, and comfort with on-screen content varies a lot depending on who’s in the room: family, kids, a first date, a shared living space. Existing parental controls tend to force an all-or-nothing choice: block the whole title, or leave everything in and let people fend for themselves with the fast-forward button, usually losing track of the story in the process.',
+            text: 'People have different comfort levels with what’s on screen, especially when they’re watching with family or friends. Skipping a scene by hand means guessing where it ends, and it’s easy to miss something the rest of the story depends on.',
           },
           {
             kind: 'paragraph',
-            text: 'The goal we set was specific: design an optional viewing mode that lets people comfortably watch mainstream content together without losing the thread of the story. It needed to feel supportive and entirely user-controlled, never like it was making the decision for you.',
+            text: 'We wanted an optional mode that respects individual preferences: the viewer decides when it’s on, and they still know what happened in the part they skipped.',
           },
         ],
       },
       {
-        type: 'insights',
-        heading: 'Inspiration & Exploration',
-        blocks: [
-          {
-            kind: 'paragraph',
-            text: 'The real problem had nothing to do with the content itself. Viewers simply had no middle ground between watching everything and watching nothing.',
-          },
-          {
-            kind: 'paragraph',
-            text: 'Reframing the challenge from censorship to control changed the direction of the whole project: this was never about deciding what people should watch, only about giving them a way to choose how they watched it. That reframe is what made the solution feel inclusive instead of restrictive.',
-          },
-          {
-            kind: 'paragraph',
-            text: 'Designing around a sensitive subject meant a lot of the real work happened before any screens got drawn. We had to agree as a team on language, tone, and where the line was between helpful and presumptuous. Once that foundation felt right, the interaction design followed: how a viewer turns the mode on, how a skip is signaled, how much of a summary is enough without becoming a spoiler in itself.',
-          },
-          {
-            kind: 'paragraph',
-            text: 'Every round of feedback came back to the same question: does this feel like it’s respecting the viewer’s choice, or making one for them? That question shaped more of the final interface than any single feature did.',
-          },
-        ],
+        type: 'flow',
+        heading: 'How it works',
+        navLabel: 'Walkthrough',
+        blocks: [{ kind: 'custom', id: 'ctc-flow' }],
       },
       {
-        type: 'process',
-        heading: 'Design Decisions',
-        blocks: [
-          { kind: 'paragraph', text: 'Four decisions defined the concept.' },
-          { kind: 'heading', text: 'Optional Viewing Mode', level: 3 },
-          {
-            kind: 'paragraph',
-            text: 'The feature is off by default and entirely opt-in. Nothing about the experience assumes what a viewer wants. It only responds to a choice they’ve actively made.',
-          },
-          { kind: 'heading', text: 'Scene Detection', level: 3 },
-          {
-            kind: 'paragraph',
-            text: 'Content is analyzed ahead of playback, not monitored while someone watches. Scene boundaries are flagged in advance, so the experience stays private and never feels like it’s watching you back.',
-          },
-          {
-            kind: 'image',
-            image: {
-              src: ctcUi,
-              alt: 'Close the Curtain viewing-mode toggle and scene-skip transition',
-              tone: 'clay',
-            },
-          },
-          { kind: 'heading', text: 'Narrative Continuity', level: 3 },
-          {
-            kind: 'paragraph',
-            text: 'Short, AI-generated summaries fill the gap left by a skipped scene, so a viewer never loses the thread of what just happened. The point was never to hide the story, only a moment of it.',
-          },
-          { kind: 'heading', text: 'Respectful Experience', level: 3 },
-          {
-            kind: 'paragraph',
-            text: 'Transitions were designed to feel calm, not clinical: a soft fade and a brief summary card, rather than an abrupt jump cut that draws more attention to the skip than the scene itself would have.',
-          },
-          {
-            kind: 'paragraph',
-            text: 'Close the Curtain is a concept, not a working product. The prototype demonstrates the intended experience rather than a production implementation. As we designed it, the intended flow works in four steps.',
-          },
-          {
-            kind: 'list',
-            items: [
-              'A title is preprocessed before it becomes available in this mode',
-              'Scene boundaries are identified during that preprocessing step',
-              'A short plot summary is generated for each flagged scene',
-              'During playback, the flagged scene is skipped automatically and its summary appears in its place',
-            ],
-          },
-        ],
+        type: 'decisions',
+        heading: 'Designing for control',
+        navLabel: 'Decisions',
+        blocks: [{ kind: 'custom', id: 'ctc-decisions' }],
       },
       {
-        type: 'behindTheDesign',
-        heading: 'My Role',
+        type: 'prototype',
+        heading: 'Scope and outcome',
+        navLabel: 'Outcome',
         blocks: [
           {
             kind: 'paragraph',
-            text: 'I worked on this as part of a four-person team with Mona Eletr, Aleena Rashid, and Affan Arshad, contributing to product strategy, interaction design, interface design, and the high-fidelity prototype.',
+            text: 'We prototyped the viewer’s experience in Figma. The AI behind it, finding the scenes and writing the summaries, is a proposal rather than a working system.',
           },
+          { kind: 'custom', id: 'ctc-scope' },
           {
             kind: 'paragraph',
-            text: 'My focus sat at the intersection of the two: shaping how the experience actually worked, and how it looked and felt on screen.',
-          },
-        ],
-      },
-      {
-        type: 'finalDesign',
-        heading: 'Final Design',
-        blocks: [
-          {
-            kind: 'paragraph',
-            text: 'What we landed on is a quiet, optional layer on top of a familiar streaming interface: a toggle, a scene-skip transition, and a short summary card, designed to feel like a natural part of the platform rather than a bolted-on filter.',
-          },
-          {
-            kind: 'image',
-            image: {
-              src: ctcFinal,
-              alt: 'Final Close the Curtain concept screens',
-              tone: 'ink',
-            },
-          },
-          {
-            kind: 'paragraph',
-            text: 'As a concept, it’s an exploration of what a more inclusive viewing experience could look like. Not a finished feature, but a considered starting point for one.',
+            text: 'The project won 1st place in the Open Innovation track at UmmahHacks 2026.',
           },
         ],
       },
       {
         type: 'reflection',
         heading: 'Reflection',
+        navLabel: 'Reflection',
         blocks: [
           {
             kind: 'paragraph',
-            text: 'This project pushed me to think about accessibility more broadly than I had before. The interesting question was never whether content should be restricted. It was how a product could adapt to genuinely different viewing needs without treating any one of them as the default.',
+            text: 'This project pushed me to think about accessibility more broadly. The question was never whether content should be restricted, but how a product could adapt to different viewing needs without treating any one of them as the default.',
           },
-          {
-            kind: 'paragraph',
-            text: 'It left me with a belief about good design I still hold onto: most of the time, it has less to do with adding a rule and more to do with adding a choice.',
-          },
+          // Private note: removed from production builds.
+          ...(import.meta.env.DEV
+            ? [
+              {
+                kind: 'draft',
+                text: 'This is the reflection from your original site. Keep it, or replace it with a more specific one, for example:',
+                items: [
+                  'A trade-off you made (e.g. how much the summary should say without spoiling)',
+                  'What you would test first with real viewers',
+                ],
+              }
+              ] as ContentBlock[]
+            : []),
         ],
       },
     ],
@@ -919,11 +1128,21 @@ export const projects: Project[] = [
   },
 ]
 
-// The public-facing subset — homepage grid, featured pick, and next-project
-// cycling all read from this instead of `projects`. `getProjectBySlug` below
-// still searches the full list, so an unpublished project's case study route
-// keeps working if visited directly; it's just not linked from anywhere.
-export const publishedProjects: Project[] = projects.filter((project) => project.isPublished !== false)
+// The three featured case studies, in homepage order. "Next project" cycles
+// through these only; secondary case studies (Setlist, Markaz) still have
+// their routes but hand the reader back to the first featured project.
+export const FEATURED_ORDER = ['blackberry', 'close-the-curtain', 'casehacks'] as const
+
+export const featuredProjects: Project[] = FEATURED_ORDER.map((slug) => {
+  const project = projects.find((p) => p.slug === slug)
+  if (!project) throw new Error(`projects: missing featured project "${slug}"`)
+  return project
+})
+
+export function getNextProject(current: Project): Project {
+  const i = featuredProjects.findIndex((p) => p.id === current.id)
+  return featuredProjects[i === -1 ? 0 : (i + 1) % featuredProjects.length]
+}
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug)

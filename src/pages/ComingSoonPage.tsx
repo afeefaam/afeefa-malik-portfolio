@@ -30,7 +30,7 @@ export default function ComingSoonPage() {
             This case study is being written up and will be published here soon.
           </p>
           <Link
-            to="/#projects"
+            to="/#work"
             className="mt-2 text-sm font-medium text-blush-500 underline underline-offset-4 hover:text-blush-600"
           >
             ← Back to all projects

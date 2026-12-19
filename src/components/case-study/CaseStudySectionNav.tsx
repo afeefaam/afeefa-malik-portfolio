@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { CaseStudySection } from '../../data/projects.types'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
@@ -8,10 +8,10 @@ interface CaseStudySectionNavProps {
   sections: CaseStudySection[]
 }
 
-// How long a clicked link "wins" over the scrollspy before handing control
-// back to it — long enough to cover the smooth-scroll animation, short
-// enough that normal scrolling right after still updates the active state.
-const CLICK_OVERRIDE_MS = 900
+// A clicked link "wins" over the scrollspy until the scroll arrives (the
+// spy reports the same section) or, as a fallback for the last short
+// sections that can't reach the reading line, until this timeout.
+const CLICK_OVERRIDE_MS = 1600
 
 /**
  * "On this page" wayfinding — a second filled blush card matching the
@@ -33,6 +33,15 @@ export function CaseStudySectionNav({ sections }: CaseStudySectionNavProps) {
   const releaseTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const activeId = pendingActive ?? observedActive
 
+  useEffect(() => {
+    if (pendingActive && observedActive === pendingActive) {
+      window.clearTimeout(releaseTimer.current)
+      setPendingActive(null)
+    }
+  }, [observedActive, pendingActive])
+
+  useEffect(() => () => window.clearTimeout(releaseTimer.current), [])
+
   if (sections.length === 0) return null
 
   function goToSection(type: string) {
@@ -47,7 +56,7 @@ export function CaseStudySectionNav({ sections }: CaseStudySectionNavProps) {
     return (
       <li key={section.type} className="relative">
         {isActive && (
-          <span aria-hidden="true" className="absolute -left-[17px] top-[9px] h-1.5 w-1.5 rounded-full bg-white" />
+          <span aria-hidden="true" className="absolute -left-[17.5px] top-[11px] h-[7px] w-[7px] rounded-full bg-rose-ink" />
         )}
         <a
           href={`#${section.type}`}
@@ -57,10 +66,10 @@ export function CaseStudySectionNav({ sections }: CaseStudySectionNavProps) {
           }}
           aria-current={isActive ? 'true' : undefined}
           className={`block py-1.5 text-sm transition-colors ${
-            isActive ? 'font-semibold text-white' : 'text-white/70 hover:text-white'
+            isActive ? 'font-semibold text-rose-ink' : 'text-graphite hover:text-rose-ink'
           }`}
         >
-          {section.heading}
+          {section.navLabel ?? section.heading}
         </a>
       </li>
     )
@@ -68,19 +77,19 @@ export function CaseStudySectionNav({ sections }: CaseStudySectionNavProps) {
 
   return (
     <>
-      <details className="group rounded-2xl bg-blush-500 shadow-soft-sm lg:hidden">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white">
+      <details className="group rounded-2xl border border-blush-200 bg-blush-50 lg:hidden">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-graphite">
           On this page
           <span aria-hidden="true" className="transition-transform duration-200 group-open:rotate-180">
             ↓
           </span>
         </summary>
-        <ul className="ml-5 flex flex-col gap-0.5 border-l border-white/25 py-1 pb-4 pl-4 pr-5">{items}</ul>
+        <ul className="ml-5 flex flex-col gap-0.5 border-l border-blush-200 py-1 pb-4 pl-4 pr-5">{items}</ul>
       </details>
 
-      <nav aria-label="Case study sections" className="hidden rounded-2xl bg-blush-500 p-6 shadow-soft-sm lg:block">
-        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">On this page</span>
-        <ul className="mt-4 flex flex-col gap-0.5 border-l border-white/25 pl-4">{items}</ul>
+      <nav aria-label="Case study sections" className="hidden rounded-2xl border border-blush-200 bg-card p-5 lg:block">
+        <span className="text-[12px] font-semibold uppercase tracking-[0.12em] text-graphite-soft">On this page</span>
+        <ul className="mt-3 flex flex-col gap-0.5 border-l border-blush-200 pl-4">{items}</ul>
       </nav>
     </>
   )

@@ -1,33 +1,41 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WGN382R8X0"></script>
+    <!-- Google tag (gtag.js). Same tag as before, but skipped on local
+         hosts (npm run dev / vite preview) so local previews don't send
+         page views. Production behaviour is unchanged. -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-WGN382R8X0');
+      (function () {
+        var h = location.hostname;
+        if (h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || h === '') return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-WGN382R8X0';
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-WGN382R8X0');
+      })();
     </script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Afeefa Malik, UX Designer and Computer Science student. Selected work, process, and case studies."
+      content="Portfolio of Afeefa Malik, a product designer and computer science student with experience in UX research, interaction design, design systems, and web development."
     />
     <!-- Assumes the default GitHub Pages project-site URL (see .github/workflows/deploy.yml).
          Update this and the sitemap/robots.txt below if the deployment target changes. -->
     <link rel="canonical" href="https://afeefaam.github.io/afeefa-malik-portfolio/" />
-    <title>Afeefa Malik, UX Designer</title>
+    <title>Afeefa Malik | Product Designer &amp; Computer Science Student</title>
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Afeefa Malik" />
-    <meta property="og:title" content="Afeefa Malik, UX Designer" />
+    <meta property="og:title" content="Afeefa Malik | Product Designer &amp; Computer Science Student" />
     <meta
       property="og:description"
-      content="Afeefa Malik, UX Designer and Computer Science student. Selected work, process, and case studies."
+      content="Portfolio of Afeefa Malik, a product designer and computer science student with experience in UX research, interaction design, design systems, and web development."
     />
     <meta property="og:url" content="https://afeefaam.github.io/afeefa-malik-portfolio/" />
     <!-- A snapshot of the homepage as it first loads — see scripts/capture-og-image.mjs.
@@ -38,10 +46,10 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Afeefa Malik's portfolio homepage" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Afeefa Malik, UX Designer" />
+    <meta name="twitter:title" content="Afeefa Malik | Product Designer &amp; Computer Science Student" />
     <meta
       name="twitter:description"
-      content="Afeefa Malik, UX Designer and Computer Science student. Selected work, process, and case studies."
+      content="Portfolio of Afeefa Malik, a product designer and computer science student with experience in UX research, interaction design, design systems, and web development."
     />
     <meta name="twitter:image" content="https://afeefaam.github.io/afeefa-malik-portfolio/og-image.jpg" />
     <script type="text/javascript">

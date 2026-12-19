@@ -143,7 +143,7 @@ export function FolderGalleryModal({ folder, onClose }: FolderGalleryModalProps)
           </svg>
         </button>
 
-        <h3 id={titleId} className="text-center font-display text-2xl font-semibold text-blush-500 sm:text-[1.75rem]">
+        <h3 id={titleId} className="text-center font-serif-soft text-[1.75rem] font-[540] text-rose-ink sm:text-[1.75rem]">
           {folder.title}
         </h3>
 
@@ -184,7 +184,7 @@ export function FolderGalleryModal({ folder, onClose }: FolderGalleryModalProps)
         )}
 
         {current?.caption && (
-          <p className="mt-2 text-center text-[1.0625rem] leading-snug text-blush-500">{current.caption}</p>
+          <p className="mt-2 text-center text-[1.0625rem] leading-snug text-rose-ink">{current.caption}</p>
         )}
       </div>
     </div>

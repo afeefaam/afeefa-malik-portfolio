@@ -52,7 +52,7 @@ export function BackToTopButton() {
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
       className={cn(
-        'fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-blush-400 text-white shadow-[0_10px_24px_-10px_rgba(150,70,70,0.55)] transition-[opacity,transform,background-color] duration-300 ease-out hover:-translate-y-0.5 hover:bg-blush-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blush-500 motion-reduce:transition-none sm:bottom-6 sm:right-6',
+        'fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-rose-ink text-white shadow-[0_10px_24px_-10px_rgba(150,70,70,0.55)] transition-[opacity,transform,background-color] duration-300 ease-out hover:-translate-y-0.5 hover:bg-rose-ink-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-ink motion-reduce:transition-none sm:bottom-6 sm:right-6',
         visible ? 'opacity-100' : 'pointer-events-none translate-y-2 opacity-0',
       )}
     >

@@ -1,16 +1,16 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { socialLinks } from '../../data/siteContent'
+import { RESUME_HREF } from '../../data/siteContent'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { scrollToSection } from '../../lib/scrollToSection'
 import { cn } from '../../lib/cn'
 
-const resumeHref = socialLinks.find((l) => l.label === 'Resume')?.href ?? '#'
+const resumeHref = RESUME_HREF
 
 const LINKS = [
-  { label: 'Projects', target: 'projects' as const },
-  { label: 'Work', target: 'experience' as const },
+  { label: 'Work', target: 'work' as const },
+  { label: 'Experience', target: 'experience' as const },
   { label: 'About', target: 'about' as const },
   { label: 'Resume', target: 'resume' as const },
 ]
@@ -87,9 +87,10 @@ export function HomeNav() {
     }
   }
 
-  const linkClass = 'text-[15px] text-white/90 transition-colors hover:text-white lg:text-base'
-  const activeLinkClass = 'font-semibold text-white underline decoration-white/60 underline-offset-4'
-  const mobileLinkClass = 'flex min-h-11 items-center text-[15px] text-white'
+  const linkClass =
+    'inline-flex min-h-10 items-center rounded-sm px-1 text-[15px] font-medium text-nav-ink underline decoration-transparent decoration-[1.5px] underline-offset-[6px] transition-colors hover:decoration-nav-ink/50 focus-visible:outline-nav-ink'
+  const activeLinkClass = 'font-semibold decoration-nav-ink'
+  const mobileLinkClass = 'flex min-h-12 items-center rounded-sm text-base font-medium text-nav-ink focus-visible:outline-nav-ink'
 
   return (
     <header
@@ -99,36 +100,37 @@ export function HomeNav() {
         // against the card's edges, exactly like the original (pre-sticky)
         // bar. Compact state: the gutter that lets the pill float with
         // margin around it. Nothing in between the two.
-        compact && 'px-4 pb-3 pt-3 sm:px-6 sm:pb-4 sm:pt-4 lg:px-10',
+        compact && 'px-2 pb-2 pt-2 sm:px-6 sm:pb-4 sm:pt-4 lg:px-10',
       )}
     >
       <nav
         aria-label="Primary"
         className={cn(
-          'mx-auto flex w-full items-center justify-between bg-blush-400 transition-[max-width,height,padding,border-radius,box-shadow,transform] duration-[350ms] ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none',
+          'mx-auto flex w-full items-center justify-between bg-nav-bg transition-[max-width,height,padding,border-radius,box-shadow,transform] duration-[350ms] ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none',
           // The translate is a small extra "lift" on top of the padding
           // gutter above — it's what makes the shrink read as floating
           // upward into place rather than just resizing in the same spot.
           compact
-            ? 'h-14 max-w-[1040px] -translate-y-1 rounded-[9999px] px-5 shadow-[0_14px_30px_-16px_rgba(150,70,70,0.45)] sm:h-16 sm:px-6 lg:px-8'
-            : 'h-16 max-w-[1200px] translate-y-0 rounded-t-card px-6 shadow-none sm:h-[76px] sm:px-10 lg:px-16',
+            ? 'h-12 max-w-[1040px] rounded-[9999px] px-4 shadow-[0_10px_24px_-14px_rgba(116,55,53,0.45)] ring-1 ring-nav-line sm:h-[50px] sm:-translate-y-1 sm:px-6 lg:px-8'
+            : 'h-12 max-w-[1200px] translate-y-0 rounded-t-[20px] border-b border-nav-line px-4 shadow-none sm:h-[58px] sm:rounded-t-card sm:px-10 lg:px-16',
         )}
       >
         {isHome ? (
           <a
             href="#top"
             onClick={go('top')}
-            className="font-display text-lg font-semibold tracking-wide text-white"
+            aria-label="Afeefa Malik, back to top"
+            className="font-serif-soft inline-flex min-h-10 items-center rounded-sm px-1 text-[1.25rem] font-semibold italic text-nav-ink focus-visible:outline-nav-ink"
           >
             AM
           </a>
         ) : (
-          <Link to="/" className="font-display text-lg font-semibold tracking-wide text-white">
+          <Link to="/" aria-label="Afeefa Malik, home" className="font-serif-soft inline-flex min-h-10 items-center rounded-sm px-1 text-[1.25rem] font-semibold italic text-nav-ink focus-visible:outline-nav-ink">
             AM
           </Link>
         )}
 
-        <ul className="hidden items-center gap-8 md:flex lg:gap-11">
+        <ul className="hidden items-center gap-6 md:flex lg:gap-9">
           {LINKS.map((link) => {
             const isActive = isHome && link.target !== 'resume' && activeId === link.target
             return (
@@ -136,6 +138,7 @@ export function HomeNav() {
               {link.target === 'resume' ? (
                 <a href={resumeHref} target="_blank" rel="noopener noreferrer" className={linkClass}>
                   {link.label}
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ) : isHome ? (
                 <a
@@ -174,11 +177,13 @@ export function HomeNav() {
           aria-controls="home-mobile-nav"
           aria-label={open ? 'Close menu' : 'Open menu'}
           onClick={() => setOpen((v) => !v)}
-          className="flex h-11 w-11 items-center justify-center text-white md:hidden"
+          className="-mr-1.5 flex h-11 w-11 items-center justify-center rounded-full text-nav-ink focus-visible:outline-nav-ink md:hidden"
         >
-          <span className="relative block h-4 w-5">
-            <span className={cn('absolute left-0 top-0 block h-[2px] w-full bg-current transition-transform duration-300', open && 'translate-y-[7px] rotate-45')} />
-            <span className={cn('absolute bottom-0 left-0 block h-[2px] w-full bg-current transition-transform duration-300', open && '-translate-y-[7px] -rotate-45')} />
+          {/* Standard three-line menu icon; morphs into an X when open. */}
+          <span aria-hidden="true" className="relative block h-[14px] w-5">
+            <span className={cn('absolute left-0 top-0 block h-[2px] w-full rounded-full bg-current transition-transform duration-300 motion-reduce:transition-none', open && 'translate-y-[6px] rotate-45')} />
+            <span className={cn('absolute left-0 top-[6px] block h-[2px] w-full rounded-full bg-current transition-opacity duration-200 motion-reduce:transition-none', open && 'opacity-0')} />
+            <span className={cn('absolute bottom-0 left-0 block h-[2px] w-full rounded-full bg-current transition-transform duration-300 motion-reduce:transition-none', open && '-translate-y-[6px] -rotate-45')} />
           </span>
         </button>
       </nav>
@@ -186,9 +191,9 @@ export function HomeNav() {
       {open && (
         <div
           id="home-mobile-nav"
-          className="mx-auto mt-2 max-w-[1160px] rounded-[28px] bg-blush-400 shadow-[0_14px_30px_-16px_rgba(150,70,70,0.45)] md:hidden"
+          className="absolute inset-x-2 top-full mt-2 rounded-[18px] bg-nav-bg shadow-[0_14px_30px_-16px_rgba(116,55,53,0.4)] ring-1 ring-nav-line md:hidden"
         >
-          <ul className="flex flex-col px-6 py-2">
+          <ul className="flex flex-col divide-y divide-nav-line/70 px-5 py-1">
             {LINKS.map((link) => {
               const isActive = isHome && link.target !== 'resume' && activeId === link.target
               return (
@@ -196,13 +201,14 @@ export function HomeNav() {
                 {link.target === 'resume' ? (
                   <a href={resumeHref} target="_blank" rel="noopener noreferrer" className={mobileLinkClass}>
                     {link.label}
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 ) : isHome ? (
                   <a
                     href={`#${link.target}`}
                     onClick={go(link.target)}
                     aria-current={isActive ? 'true' : undefined}
-                    className={cn(mobileLinkClass, isActive && 'font-semibold underline decoration-white/60 underline-offset-4')}
+                    className={cn(mobileLinkClass, isActive && 'font-semibold underline decoration-nav-ink underline-offset-[6px]')}
                   >
                     {link.label}
                   </a>
