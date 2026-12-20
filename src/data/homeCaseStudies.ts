@@ -56,7 +56,7 @@ export const homeCaseStudies: HomeCaseStudy[] = [
     name: 'Close the Curtains',
     title: 'Close the Curtains',
     description:
-      'An opt-in streaming experience that skips sensitive scenes while preserving the story through short AI-generated summaries.',
+      'An opt-in streaming concept that would skip sensitive scenes and keep the story intact with short plot summaries.',
     areas: ['Hackathon', 'Product design', 'Interaction design'],
     achievement: '1st Place · UmmahHacks Open Innovation Track',
     to: '/work/close-the-curtain',

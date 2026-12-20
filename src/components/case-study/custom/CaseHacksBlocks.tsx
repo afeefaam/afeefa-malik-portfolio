@@ -76,10 +76,11 @@ export function CaseHacksCover({ variant = 'banner' }: { variant?: 'banner' | 'c
 
 export function Role() {
   const items = [
-    'Developed the master brand guidelines for [case]Hacks',
-    'Set the creative direction and led the design team’s workflows',
-    'Contributed to event design for First Build, including ceremony presentations and certificates',
-    'Reviewed the hacker portal for usability and accessibility, and I’m developing the flagship event’s art direction from its visual world',
+    'Lead a team of three designers and set the creative direction',
+    'Developed the 31-page master brand guide',
+    'Expanded Casey’s visual system with additional poses and a defined role in the brand',
+    'Designed the First Build ceremony slides and award certificates in Canva',
+    'Developing the flagship event’s identity, and reviewed the hacker portal built by the platform team',
   ]
   return (
     <ul className="flex flex-col gap-1.5">
@@ -99,9 +100,9 @@ export function Role() {
 
 const LANDSCAPE = [
   { name: '[case]Hacks', kind: 'Master brand', text: 'The permanent identity behind every event, workshop and partnership.', status: 'Recently developed', owner: 'Guidelines by me' },
-  { name: 'First Build', kind: 'Previous event', text: 'Its own event look, built around Casey before the master guidelines existed.', status: 'Completed', owner: 'I contributed' },
+  { name: 'First Build', kind: 'Previous event', text: 'Its own event look, built around Casey before the master guidelines existed.', status: 'Completed', owner: 'Slides and certificates by me' },
   { name: 'The Valley', kind: 'Upcoming flagship', text: 'The next flagship competition’s creative world: a cozy RPG village.', status: 'In development', owner: 'Guidelines by me' },
-  { name: 'Hacker portal', kind: 'Existing digital experience', text: 'The event platform. Its pixel-art world informs The Valley’s art direction.', status: 'Existing platform', owner: 'By the platform team' },
+  { name: 'Hacker portal', kind: 'Existing digital experience', text: 'The event platform. Its pixel-art world inspires The Valley’s identity.', status: 'Existing platform', owner: 'By the platform team' },
 ]
 
 export function Landscape() {
@@ -311,7 +312,7 @@ const FB_SUPPORT = [
   { src: fbSponsors, alt: 'First Build slide “Our sponsors” with the MLH, Cloudflare, Lovable and backboard.io logos over the pixel-art meadow', caption: 'Sponsor recognition' },
   { src: fbHacking, alt: 'First Build slide “Hacking begins!” with Casey typing at a desk', caption: 'Announcements' },
   { src: fbDeadline, alt: 'First Build slide “Submission deadline reminder” with Casey running with a laptop', caption: 'Reminders' },
-  { src: fbThanks, alt: 'First Build closing slide “Thank you for attending!” with Casey waving', caption: 'Closing' },
+  { src: fbThanks, alt: 'First Build closing slide “Thank you for attending!” with Casey waving', caption: 'Closing ceremony' },
 ]
 
 export function FirstBuild() {
@@ -320,7 +321,7 @@ export function FirstBuild() {
       <Zoomable
         src={fbTitle}
         alt="First Build title slide: “[case]Hacks presents First Build. Build, create, and collaborate” on a pixel-art sky and meadow, with Casey at a laptop and Casey holding a trophy, dated Saturday, November 21, 2026, at Wilfrid Laurier University"
-        caption="Opening slide. Every slide shares the sky, the meadow and Casey, so the deck reads as one event."
+        caption="Opening ceremony title slide, designed in Canva. Every slide shares the sky, the meadow and Casey, so the deck reads as one event."
         frameClassName="bg-[#3b8fd9]"
       />
       <ul className="grid grid-cols-2 gap-2.5 sm:gap-3">
@@ -342,7 +343,7 @@ export function FirstBuild() {
         <Zoomable
           src={fbCertificate}
           alt="Certificate of Achievement for Best Project at [case]HACKS FirstBuild, with pixel hearts, Casey holding a trophy, and Cloudflare, backboard.io and Lovable as supporters. The recipient line is blank."
-          caption="Best Project certificate, in the same pixel-art world as the slides"
+          caption="Best Project certificate, designed in Canva in the same pixel-art world as the slides"
           aspect="16 / 9"
           frameClassName="bg-white border border-blush-200"
           pixelated
@@ -352,7 +353,7 @@ export function FirstBuild() {
   )
 }
 
-/* ── The Valley: art direction from the existing portal ─────────────── */
+/* ── The Valley: identity inspired by the existing portal ───────────── */
 
 export function Valley() {
   const credit = 'Existing hacker portal, developed by the platform team.'
@@ -384,13 +385,40 @@ export function Valley() {
   )
 }
 
+/* ── Leadership: who I lead and who I work with ─────────────────────── */
+
+const PARTNERS = ['Two project managers', 'Two co-presidents', 'The marketing team', 'The platform lead']
+
+export function Leadership() {
+  return (
+    <Panel className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] sm:gap-5">
+      <div className="flex flex-col justify-center gap-1 rounded-[12px] px-4 py-4 text-white sm:px-5" style={{ backgroundColor: CH.espresso }}>
+        <p className="text-[12px] font-bold uppercase tracking-[0.12em]" style={{ color: CH.gold }}>
+          I lead
+        </p>
+        <p className="font-serif-soft text-[1.5rem] font-[560] leading-tight sm:text-[1.75rem]">Three designers</p>
+      </div>
+      <div>
+        <Kicker>I work closely with</Kicker>
+        <ul className="mt-2 grid gap-2 min-[420px]:grid-cols-2">
+          {PARTNERS.map((p) => (
+            <li key={p} className="rounded-[10px] bg-white px-3 py-2.5 text-[14.5px] font-semibold leading-snug">
+              {p}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Panel>
+  )
+}
+
 /* ── Current status ──────────────────────────────────────────────────── */
 
 export function Status() {
   const rows = [
-    { name: 'First Build event design', status: 'Completed', text: 'Ceremony slides and certificates for the event.' },
+    { name: 'First Build event design', status: 'Completed', text: 'Opening and closing ceremony slides and award certificates, designed in Canva.' },
     { name: 'Master brand guidelines', status: 'Recently developed', text: 'Not yet applied across a full event.' },
-    { name: 'The Valley identity', status: 'In development', text: 'Flagship brand guidelines in progress, built on the portal’s visual world.' },
+    { name: 'The Valley identity', status: 'In development', text: 'Flagship brand guidelines in progress, inspired by the portal’s visual world.' },
   ]
   return (
     <ul className="grid gap-4 sm:grid-cols-3 sm:gap-5">

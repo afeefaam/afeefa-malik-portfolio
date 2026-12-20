@@ -13,7 +13,7 @@ import { Bounded } from './Bounded'
  */
 export function ExperienceTimeline() {
   return (
-    <section id="experience" aria-labelledby="experience-title" className="scroll-mt-5 py-6 sm:scroll-mt-0 sm:py-8">
+    <section id="experience" aria-labelledby="experience-title" className="scroll-mt-8 py-6 sm:scroll-mt-3 sm:py-8">
       <Bounded>
         <div className="border-t border-blush-200 pt-7 sm:pt-10">
           <h2 id="experience-title" className="font-serif-soft text-[1.875rem] font-[560] leading-tight tracking-[-0.015em] text-rose-ink sm:text-[2.75rem]">
@@ -61,8 +61,8 @@ function Entry({ entry, isLast }: { entry: ExperienceEntry; isLast: boolean }) {
           {entry.period}
         </p>
 
-        <div className="mt-1.5 sm:col-start-1">
-          <p className="max-w-[40rem] text-[15px] leading-[1.55] text-graphite">{entry.summary}</p>
+        <div className="sm:col-start-1">
+          {entry.summary && <p className="mt-1.5 max-w-[40rem] text-[15px] leading-[1.55] text-graphite">{entry.summary}</p>}
           {entry.caseStudy && (
             <Link
               to={entry.caseStudy}

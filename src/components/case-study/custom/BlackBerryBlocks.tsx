@@ -307,14 +307,14 @@ export function FindingRedX() {
     <Finding
       meta="Website UX, my individual analysis · Priority: High · Heuristic #2"
       title="Clarifying security iconography"
-      problem="Red X icons marked product capabilities, but a red X usually signals an error or a missing feature."
+      problem="Red X icons were used as list markers across the site. On this page they mark security threats, but a red X usually signals an error or a missing feature."
       frame="16 / 9"
-      current={{ src: redxCurrent, alt: 'Secure Communications page section listing threats such as Command Interception and Manipulation, each marked with a red X icon', caption: 'A red X beside each capability.' }}
+      current={{ src: redxCurrent, alt: 'Secure Communications page section listing threats such as Command Interception and Manipulation, each marked with a red X icon', caption: 'A red X beside each threat.' }}
       recommended={{ src: redxIcons, alt: 'A red X followed by an arrow to three recommended icons: shield alert, shield with X, and alert circle', caption: 'Warning and security icons instead.', pad: true }}
       notes={[
         { label: 'Evidence', content: <>Three of four participants raised it unprompted. “I thought something was broken when I first saw them.” (User 1)</> },
         { label: 'Decision', content: 'Swap the red X for a shield alert, shield or alert circle that fits BlackBerry’s security messaging.' },
-        { label: 'Benefit', content: 'Capabilities read as protections the product offers, not missing features.' },
+        { label: 'Benefit', content: 'Icons that match what visitors expect, so nothing looks broken, and that support BlackBerry’s security messaging.' },
       ]}
     />
   )

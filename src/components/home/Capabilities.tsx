@@ -25,7 +25,7 @@ const MARKS: Record<ToolMarkKey, string> = {
  */
 export function Capabilities() {
   return (
-    <section id="skills" aria-labelledby="skills-title" className="scroll-mt-5 py-6 sm:scroll-mt-0 sm:py-8">
+    <section id="skills" aria-labelledby="skills-title" className="scroll-mt-8 py-6 sm:scroll-mt-3 sm:py-8">
       <Bounded>
         <div className="flex flex-col gap-2 border-t border-blush-200 pt-7 sm:pt-10 lg:flex-row lg:items-baseline lg:justify-between lg:gap-12">
           <h2 id="skills-title" className="font-serif-soft text-[1.875rem] font-[560] leading-tight tracking-[-0.015em] text-rose-ink sm:text-[2.75rem]">

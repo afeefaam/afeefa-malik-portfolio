@@ -18,6 +18,8 @@ import signageBusinessPhoto from '../assets/images/signage buisiness.jpeg'
 import skiPhoto from '../assets/images/ski-web.jpeg'
 import moviesPhoto from '../assets/images/movies-web.jpeg'
 import strawberryPickingPhoto from '../assets/images/strawberry picking w fam.jpeg'
+// 1050x1400 copy of Park_w_best_friends.jpeg (3024x4032, ~2 MB), same 3:4 ratio.
+import parkPhoto from '../assets/images/park-with-friends-web.jpeg'
 import grandIftarPhoto from '../assets/images/grand iftar.jpeg'
 import ramadanWithinPhoto from '../assets/images/ramadan-within-web.jpeg'
 import hackthe6ixPhoto from '../assets/images/hackthe6ix-web.jpeg'
@@ -203,6 +205,14 @@ export const scrapbookFolders: Record<string, ScrapbookFolder> = {
         caption: 'Strawberry picking with the fam',
         objectPosition: 'center 65%',
       },
+      {
+        src: parkPhoto,
+        alt: 'Relaxing on the grass with friends beside a pond on a sunny day, an iced drink in hand',
+        caption: 'A day at the park with friends.',
+        // Portrait 3:4 in a 4:5 frame: anchor to the bottom so only sky is
+        // trimmed; the people and the drink stay fully in frame.
+        objectPosition: 'center bottom',
+      },
     ],
   },
   travel: {
@@ -256,7 +266,7 @@ export interface ExperienceEntry {
   /** Shown as a small "Incoming" label; no responsibilities listed. */
   incoming?: boolean
   /** One concise, verified sentence. The resume holds the details. */
-  summary: string
+  summary?: string
   /** In-site case study for this role, if there is one. */
   caseStudy?: string
 }
@@ -267,8 +277,7 @@ export const experience: ExperienceEntry[] = [
     org: 'Scotiabank',
     period: 'Jan–Apr 2027',
     incoming: true,
-    // Not started yet: no responsibilities until there are real ones.
-    summary: 'Starting in January 2027.',
+    // Not started yet: the "Incoming" label and dates say it all.
   },
   {
     role: 'Web Design Student',
@@ -282,7 +291,7 @@ export const experience: ExperienceEntry[] = [
     org: '[case]Hacks',
     period: '2026',
     caseStudy: '/work/casehacks',
-    summary: 'Developed the master brand guidelines, led design workflows and reviewed the hacker portal for usability and accessibility. Now developing the flagship event’s art direction.',
+    summary: 'Lead a team of three designers and work with project managers, co-presidents, marketing and the platform lead. Developed the 31-page master brand guide and now developing the flagship event’s identity.',
   },
   {
     // TODO(private): "graphics and visual assets" restates the job title;

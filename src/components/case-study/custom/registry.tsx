@@ -29,6 +29,7 @@ const BLOCKS: Record<CustomBlockId, () => ReactNode> = {
   'ch-landscape': CH.Landscape,
   'ch-firstbuild': CH.FirstBuild,
   'ch-valley': CH.Valley,
+  'ch-leadership': CH.Leadership,
   'ch-status': CH.Status,
 }
 

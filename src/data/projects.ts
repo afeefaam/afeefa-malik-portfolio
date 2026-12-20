@@ -58,14 +58,6 @@ export const projects: Project[] = [
         navLabel: 'Overview',
         blocks: [
           {
-            kind: 'paragraph',
-            text: 'BlackBerry has moved from smartphones to enterprise security software, and its website has to tell that story to government and enterprise buyers. In interviews, stakeholders described a recurring challenge: many visitors still arrive expecting phones.',
-          },
-          {
-            kind: 'paragraph',
-            text: 'This was my own project during my 10-week co-op as a Web Design Student. I evaluated the experience from both sides, the visitors using the site and the content authors who build its pages, and owned it from research to recommendations: I ran the heuristic evaluation, interviewed four authors, wrote an automated component audit, designed the recommended components in Figma and presented the findings to stakeholders.',
-          },
-          {
             kind: 'facts',
             facts: [
               { value: '10', label: 'weeks' },
@@ -73,6 +65,14 @@ export const projects: Project[] = [
               { value: '6', label: 'component gaps' },
               { value: '1,300+', label: 'pages audited' },
             ],
+          },
+          {
+            kind: 'paragraph',
+            text: 'BlackBerry has moved from smartphones to enterprise security software, and its website has to tell that story to government and enterprise buyers. In interviews, stakeholders described a recurring challenge: many visitors still arrive expecting phones.',
+          },
+          {
+            kind: 'paragraph',
+            text: 'I independently led this 10-week project during my co-op as a Web Design Student at BlackBerry. I evaluated the experience from both sides, the visitors using the site and the content authors who build its pages. I ran the heuristic evaluation, interviewed four authors, wrote an automated component audit, designed the recommended components in Figma and presented the findings to stakeholders.',
           },
           { kind: 'custom', id: 'bb-two-layers' },
         ],
@@ -158,8 +158,11 @@ export const projects: Project[] = [
   {
     // [case]Hacks. Sources: Master Brand Guidelines v1.0 (Nov 2026), the
     // First Build slides and certificate, and hacker portal screenshots.
-    // The portal was built by the platform team; Afeefa reviewed it and is
-    // developing The Valley's brand guidelines from its visual world.
+    // Confirmed 2026-12-19: Afeefa leads three designers; she designed all
+    // First Build ceremony slides and certificates (in Canva, before the
+    // guidelines); Casey existed before her (she added poses and defined its
+    // role). The portal was built by the platform team; she reviewed it and
+    // is developing The Valley's identity from its visual world.
     id: 'casehacks',
     slug: 'casehacks',
     title: 'Building a scalable brand for [case]Hacks',
@@ -175,8 +178,9 @@ export const projects: Project[] = [
       role: 'Design Lead',
       timeline: '2026',
       extra: [
-        { label: 'Deliverable', value: 'Master brand guidelines, 31 pages' },
-        { label: 'Works with', value: 'The platform team, who built the hacker portal' },
+        { label: 'Team', value: 'I lead three designers' },
+        { label: 'Works with', value: 'Project managers, co-presidents, marketing and the platform lead' },
+        { label: 'Deliverable', value: 'Master brand guide, 31 pages' },
       ],
     },
     sections: [
@@ -192,7 +196,7 @@ export const projects: Project[] = [
           { kind: 'custom', id: 'ch-role' },
           {
             kind: 'paragraph',
-            text: 'The logo, the mascot Casey and the sprite library already existed. I built the brand system around them.',
+            text: 'The logo and the original Casey character already existed. I built the brand system around them.',
           },
         ],
       },
@@ -220,7 +224,11 @@ export const projects: Project[] = [
         blocks: [
           {
             kind: 'paragraph',
-            text: 'I developed the master brand guidelines recently, and they haven’t been applied across a full event yet. The 31-page guide turns the existing assets into reusable rules a new designer can follow without asking: which logo goes on which ground, what each colour is for, how type is set and how layouts flex across events and partnerships.',
+            text: 'I developed a 31-page master brand guide to give [case]Hacks a more cohesive and recognizable visual identity. Beyond bringing our existing brand elements together, I wanted to establish a foundation that future design teams could build on as the organization grows and introduces new events.',
+          },
+          {
+            kind: 'paragraph',
+            text: 'The guide covers which logo goes on which ground, what each colour is for, how type is set and how layouts flex across events and partnerships. It is recent and hasn’t been applied across a full event yet.',
           },
           { kind: 'custom', id: 'ch-logo' },
           { kind: 'custom', id: 'ch-colour' },
@@ -234,40 +242,48 @@ export const projects: Project[] = [
       },
       {
         type: 'casey',
-        heading: 'Casey and the visual language',
+        heading: 'Expanding Casey’s visual system',
         navLabel: 'Casey',
         blocks: [
           {
             kind: 'paragraph',
-            text: 'Casey, a feathered professional in a navy suit, gold tie and lavender glasses, is the most recognizable part of the brand. The guide organizes the sprites by the moments they fit, so the right pose is easy to find.',
+            text: 'Casey, a feathered professional in a navy suit, gold tie and lavender glasses, is the most recognizable part of the brand. Casey was already the [case]Hacks mascot, and I didn’t create the original character.',
+          },
+          {
+            kind: 'paragraph',
+            text: 'I expanded Casey’s visual system: I introduced additional poses, defined Casey’s role within the brand and organized the sprites by the moments they fit, so the right pose is easy to find.',
           },
           { kind: 'custom', id: 'ch-casey' },
         ],
       },
       {
         type: 'firstbuild',
-        heading: 'First Build: event design in use',
+        heading: 'First Build: ceremony slides and certificates',
         navLabel: 'First Build',
         blocks: [
           {
             kind: 'paragraph',
-            text: 'First Build was an earlier [case]Hacks event, held on November 21, 2026 at Wilfrid Laurier University. Its ceremony slides and certificates came before the master guidelines, with their own pixel-art sky, meadow and Casey. Together they keep one visual language across event communication, sponsor recognition, announcements and awards.',
+            text: 'First Build was an earlier [case]Hacks event, held on November 21, 2026 at Wilfrid Laurier University. I designed the opening and closing ceremony presentations and award certificates in Canva, maintaining a consistent pixel-art visual identity across event announcements, sponsor recognition and awards.',
+          },
+          {
+            kind: 'paragraph',
+            text: 'This work came before the master brand guidelines, so it has its own pixel-art sky and meadow rather than applying the new rules.',
           },
           { kind: 'custom', id: 'ch-firstbuild' },
         ],
       },
       {
         type: 'valley',
-        heading: 'The Valley, an identity from an existing world',
+        heading: 'The Valley: Developing the flagship identity',
         navLabel: 'The Valley',
         blocks: [
           {
             kind: 'paragraph',
-            text: 'The Valley is the upcoming flagship event. The hacker portal, built by the platform team, already has a pixel-art village world, so I’m developing the flagship brand guidelines around it instead of starting from scratch.',
+            text: 'For our upcoming flagship event, I’m developing a visual identity inspired by the pixel-art world established by our platform team. The goal is to create a consistent experience across the hacker portal, event materials and communications.',
           },
           {
             kind: 'paragraph',
-            text: 'I reviewed the portal, gave usability and accessibility recommendations, and I’m using its established visual direction to shape the flagship event’s brand guidelines.',
+            text: 'Alongside the brand guidelines, I’ve reviewed the hacker portal and provided design, usability and accessibility recommendations, with a particular focus on the mobile experience.',
           },
           { kind: 'custom', id: 'ch-valley' },
         ],
@@ -279,8 +295,9 @@ export const projects: Project[] = [
         blocks: [
           {
             kind: 'paragraph',
-            text: 'My role reaches past visual design. I set the creative direction, lead the design team’s workflows and review design work. I also connect the brand with the digital experience the platform team built, through design, usability and accessibility recommendations on the portal.',
+            text: 'As Design Lead, I lead a team of three designers and work closely with two project managers, two co-presidents, the marketing team and the platform lead. My responsibilities include setting creative direction, coordinating design work, reviewing deliverables and maintaining consistency across teams.',
           },
+          { kind: 'custom', id: 'ch-leadership' },
         ],
       },
       {
@@ -782,7 +799,7 @@ export const projects: Project[] = [
     id: 'close-the-curtain',
     slug: 'close-the-curtain',
     title: 'Close the Curtains',
-    tagline: 'An opt-in streaming experience that skips sensitive scenes while preserving the story through short AI-generated summaries.',
+    tagline: 'An opt-in streaming concept that would skip sensitive scenes and keep the story intact with short plot summaries.',
     tags: ['Product design', 'Interaction design', 'AI concept'],
     coverImage: {
       src: ctcCoverCard,
@@ -810,6 +827,7 @@ export const projects: Project[] = [
       timeline: 'January 2026 · UmmahHacks',
       team: 'Team of 4, with Mona Eletr, Aleena Rashid & Affan Arshad',
       tools: ['Figma'],
+      extra: [{ label: 'Ownership', value: 'Entire interface and the high-fidelity Figma prototype' }],
     },
     sections: [
       {
@@ -819,11 +837,11 @@ export const projects: Project[] = [
         blocks: [
           {
             kind: 'paragraph',
-            text: 'Close the Curtains is a concept for an opt-in viewing mode. It skips sensitive scenes and replaces each one with a short plot summary, so viewers don’t lose the story. Our team of four designed it at UmmahHacks in January 2026.',
+            text: 'Close the Curtains is a concept for an opt-in streaming mode. It would skip sensitive scenes and replace each one with a short plot summary, so viewers don’t lose the story. We created it at UmmahHacks in January 2026.',
           },
           {
             kind: 'paragraph',
-            text: 'I worked on product strategy, interaction design, interface design and the high-fidelity prototype.',
+            text: 'I led the product and interaction design, designing the entire interface and building the high-fidelity Figma prototype. Within our team of four, my teammates focused on technical development, research and the pitch.',
           },
         ],
       },

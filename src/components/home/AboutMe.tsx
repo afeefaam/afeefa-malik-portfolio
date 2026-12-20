@@ -35,7 +35,7 @@ export function AboutMe() {
   const [openFolder, setOpenFolder] = useState<FolderLabel | null>(null)
 
   return (
-    <section id="about" aria-labelledby="about-title" className="scroll-mt-5 pb-8 pt-6 sm:scroll-mt-0 sm:pb-14 sm:pt-8">
+    <section id="about" aria-labelledby="about-title" className="scroll-mt-8 pb-8 pt-6 sm:scroll-mt-3 sm:pb-14 sm:pt-8">
       <Bounded>
         <div className="grid gap-2 border-t border-blush-200 pt-7 sm:gap-3 sm:pt-10 lg:grid-cols-12 lg:gap-12">
           <h2 id="about-title" className="font-serif-soft text-[1.875rem] font-[560] leading-tight tracking-[-0.015em] text-rose-ink sm:text-[2.75rem] lg:col-span-5">

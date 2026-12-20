@@ -76,6 +76,7 @@ export type CustomBlockId =
   | 'ch-landscape'
   | 'ch-firstbuild'
   | 'ch-valley'
+  | 'ch-leadership'
   | 'ch-status'
 
 export type CaseStudySectionType =
